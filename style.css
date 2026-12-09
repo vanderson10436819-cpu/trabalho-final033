@@ -1,21 +1,30 @@
 
-/* =========================================
-   CALADÃO - CARLOS CHAGAS MG
-   CSS COMPLETO
-========================================= */
+/* ==================================================
+   CALADÃO | CARLOS CHAGAS - MG
+   DESIGN MODERNO E RESPONSIVO
+================================================== */
 
-/* CORES DO SITE */
+/* FONTES */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap');
+
+/* ==================================================
+   1. VARIÁVEIS E RESET
+================================================== */
+
 :root {
     --verde: #183b32;
     --verde-escuro: #102820;
+    --verde-claro: #315d4e;
     --dourado: #c99b54;
     --areia: #e9dfce;
     --fundo: #f7f5ef;
     --texto: #292b27;
     --branco: #ffffff;
+    --cinza: #66665f;
+    --sombra: 0 10px 35px rgba(0, 0, 0, 0.08);
+    --transicao: all 0.3s ease;
 }
 
-/* RESET */
 * {
     margin: 0;
     padding: 0;
@@ -24,6 +33,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
@@ -36,6 +46,7 @@ body {
 
 img {
     max-width: 100%;
+    display: block;
 }
 
 a {
@@ -43,29 +54,40 @@ a {
     text-decoration: none;
 }
 
-/* =========================================
-   MENU PRINCIPAL
-========================================= */
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+/* ==================================================
+   2. MENU DE NAVEGAÇÃO
+================================================== */
 
 .topbar {
     width: 100%;
     min-height: 82px;
-    padding: 15px 7%;
+    padding: 15px 8%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: var(--fundo);
+
+    background: rgba(247, 245, 239, 0.97);
+    backdrop-filter: blur(12px);
+
     position: sticky;
     top: 0;
     z-index: 1000;
+
     border-bottom: 1px solid #ddd6c9;
 }
 
 .logo {
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: 27px;
+    font-family: "Playfair Display", serif;
+    font-size: 29px;
     font-weight: 800;
     color: var(--verde);
+    letter-spacing: -1px;
 }
 
 .logo span {
@@ -74,164 +96,214 @@ a {
 
 .menu {
     display: flex;
-    gap: 30px;
     align-items: center;
+    gap: 30px;
 }
 
 .menu a {
+    position: relative;
     font-size: 14px;
-    font-weight: 600;
-    transition: 0.3s;
+    font-weight: 700;
+    color: var(--verde);
+    transition: var(--transicao);
 }
 
-.menu a:hover,
-.menu a.active {
+.menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background: var(--dourado);
+    transition: var(--transicao);
+}
+
+.menu a:hover {
     color: var(--dourado);
+}
+
+.menu a:hover::after,
+.menu a.active::after {
+    width: 100%;
 }
 
 .menu-toggle {
     display: none;
     background: transparent;
     border: none;
+    color: var(--verde);
     font-size: 28px;
     cursor: pointer;
-    color: var(--verde);
 }
 
-/* =========================================
-   BANNER PRINCIPAL
-========================================= */
+/* ==================================================
+   3. BANNER PRINCIPAL
+================================================== */
 
 .hero {
-    position: relative;
+    min-height: 680px;
     width: 100%;
-    min-height: 650px;
+
     display: flex;
     align-items: center;
-    padding: 80px 10%;
+
+    padding: 90px 10%;
+
+    position: relative;
 
     background-color: var(--verde-escuro);
 
-    /* A imagem fica atrás do texto */
     background-image:
         linear-gradient(
             90deg,
-            rgba(16, 40, 32, 0.90),
-            rgba(16, 40, 32, 0.35)
+            rgba(10, 30, 23, 0.92) 0%,
+            rgba(10, 30, 23, 0.70) 50%,
+            rgba(10, 30, 23, 0.20) 100%
         ),
-        url("../img/caladao.jpg");
+        url("https://3.bp.blogspot.com/-8mYW0AQFNr8/U3KiqCCLlQI/AAAAAAAAAzg/CNnFkmfARes/s1600/Pedra%2Bdo%2BCalad%C3%A3o.jpg");
 
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
-    color: var(--branco);
 }
 
 .hero-content {
-    max-width: 680px;
+    max-width: 720px;
+    color: var(--branco);
     position: relative;
     z-index: 2;
 }
 
 .tag,
 .subtitle {
+    display: inline-block;
     color: var(--dourado);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 3px;
     text-transform: uppercase;
 }
 
 .hero h1 {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: "Playfair Display", serif;
     font-size: clamp(42px, 6vw, 76px);
+    font-weight: 700;
     line-height: 1.12;
-    margin: 24px 0;
+    margin: 25px 0;
+    color: var(--branco);
 }
 
 .hero p {
-    max-width: 530px;
+    max-width: 570px;
     font-size: 17px;
-    margin-bottom: 35px;
+    line-height: 1.8;
     color: #eeeeee;
+    margin-bottom: 35px;
 }
 
-/* BOTÃO */
+/* ==================================================
+   4. BOTÕES
+================================================== */
 
 .btn {
     display: inline-block;
-    padding: 14px 27px;
-    border: none;
-    border-radius: 4px;
+    padding: 15px 30px;
+
     background: var(--dourado);
     color: var(--verde-escuro);
-    font-weight: 700;
-    cursor: pointer;
-    transition: 0.3s;
+
+    border-radius: 4px;
+    border: 2px solid var(--dourado);
+
+    font-weight: 800;
+    font-size: 14px;
+
+    transition: var(--transicao);
 }
 
 .btn:hover {
-    background: var(--branco);
-    transform: translateY(-3px);
+    background: transparent;
+    color: var(--branco);
+    transform: translateY(-4px);
 }
 
-/* =========================================
-   SEÇÕES
-========================================= */
+.text-link {
+    display: inline-block;
+    margin-top: 15px;
+
+    color: var(--verde);
+    font-weight: 800;
+    font-size: 13px;
+
+    transition: var(--transicao);
+}
+
+.text-link:hover {
+    color: var(--dourado);
+    transform: translateX(5px);
+}
+
+/* ==================================================
+   5. CONFIGURAÇÃO DAS SEÇÕES
+================================================== */
 
 .section {
     width: 100%;
-    padding: 90px 10%;
+    padding: 100px 10%;
 }
 
 h2 {
-    font-family: "Playfair Display", Georgia, serif;
-    color: var(--verde);
-    font-size: clamp(30px, 4vw, 44px);
+    font-family: "Playfair Display", serif;
+    font-size: clamp(30px, 4vw, 45px);
     line-height: 1.2;
-    margin: 18px 0;
+    color: var(--verde);
+    margin: 20px 0;
 }
 
-/* INTRODUÇÃO */
+.section-title {
+    max-width: 750px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+/* ==================================================
+   6. SEÇÃO DE APRESENTAÇÃO
+================================================== */
 
 .intro {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 60px;
+    gap: 65px;
+}
+
+.intro h2 {
+    max-width: 600px;
 }
 
 .intro p {
+    color: var(--cinza);
+    font-size: 15px;
     margin-bottom: 20px;
-    color: #5c5c55;
 }
 
-.intro img {
+.intro-image {
+    position: relative;
+}
+
+.intro-image img {
     width: 100%;
-    height: 390px;
+    height: 420px;
     object-fit: cover;
     object-position: center;
-    border-radius: 6px;
-    display: block;
+    border-radius: 8px;
+    box-shadow: var(--sombra);
 }
 
-/* LINK */
-
-.text-link {
-    display: inline-block;
-    color: var(--verde);
-    font-weight: 700;
-    margin-top: 15px;
-}
-
-.text-link:hover {
-    color: var(--dourado);
-}
-
-/* =========================================
-   DESTAQUES
-========================================= */
+/* ==================================================
+   7. SEÇÃO DE DESTAQUES
+================================================== */
 
 .highlights {
     background: var(--areia);
@@ -241,96 +313,117 @@ h2 {
 .cards {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
-    margin-top: 45px;
+    gap: 28px;
     text-align: left;
 }
 
 .card {
     background: var(--fundo);
-    padding: 35px;
+    padding: 38px 32px;
+
+    border-radius: 6px;
     border-bottom: 4px solid var(--dourado);
-    transition: 0.3s;
+
+    box-shadow: var(--sombra);
+
+    transition: var(--transicao);
 }
 
 .card:hover {
-    transform: translateY(-7px);
+    transform: translateY(-9px);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.12);
 }
 
 .card-number {
     color: var(--dourado);
+    font-size: 13px;
     font-weight: 800;
-    font-size: 14px;
+    letter-spacing: 2px;
 }
 
 .card h3 {
-    color: var(--verde);
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: "Playfair Display", serif;
     font-size: 25px;
-    margin: 15px 0;
+    color: var(--verde);
+    margin: 18px 0;
 }
 
 .card p {
-    color: #666666;
-    margin-bottom: 20px;
+    color: var(--cinza);
+    font-size: 14px;
+    margin-bottom: 25px;
 }
 
 .card a {
+    display: inline-block;
     color: var(--verde);
-    font-weight: 700;
+    font-weight: 800;
+    font-size: 14px;
+    transition: var(--transicao);
 }
 
 .card a:hover {
     color: var(--dourado);
 }
 
-/* =========================================
-   FRASE DE DESTAQUE
-========================================= */
+/* ==================================================
+   8. FRASE DE DESTAQUE
+================================================== */
 
 .quote {
     background: var(--verde);
-    padding: 85px 10%;
+    padding: 90px 10%;
     text-align: center;
     color: var(--branco);
 }
 
 .quote p {
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: clamp(25px, 4vw, 40px);
-    max-width: 800px;
-    margin: 0 auto 20px;
+    max-width: 850px;
+    margin: 0 auto 25px;
+
+    font-family: "Playfair Display", serif;
+    font-size: clamp(25px, 4vw, 42px);
+    line-height: 1.4;
 }
 
 .quote span {
     color: var(--dourado);
-    letter-spacing: 3px;
     font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
 }
 
-/* =========================================
-   BANNER DAS PÁGINAS INTERNAS
-========================================= */
+/* ==================================================
+   9. BANNER DAS PÁGINAS INTERNAS
+================================================== */
 
 .page-banner {
-    background: var(--verde);
-    padding: 100px 10%;
+    background:
+        linear-gradient(
+            110deg,
+            var(--verde-escuro),
+            var(--verde)
+        );
+
+    padding: 110px 10%;
     color: var(--branco);
 }
 
 .page-banner h1 {
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: clamp(40px, 6vw, 65px);
-    margin: 15px 0;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(40px, 6vw, 66px);
+    line-height: 1.15;
+    margin: 20px 0;
 }
 
 .page-banner p {
-    color: #dddddd;
+    color: #e0e0e0;
+    max-width: 650px;
 }
 
-/* =========================================
-   ARTIGOS E HISTÓRIA
-========================================= */
+/* ==================================================
+   10. ARTIGOS E REPORTAGENS
+================================================== */
 
 .article {
     max-width: 1100px;
@@ -338,12 +431,13 @@ h2 {
 }
 
 .article h2 {
-    margin-top: 35px;
+    margin-top: 40px;
 }
 
 .article p {
-    margin-bottom: 20px;
-    color: #5c5c55;
+    color: var(--cinza);
+    margin-bottom: 22px;
+    font-size: 16px;
 }
 
 .article-image {
@@ -351,54 +445,55 @@ h2 {
     height: 450px;
     object-fit: cover;
     object-position: center;
-    border-radius: 6px;
-    margin-top: 25px;
-    display: block;
+    border-radius: 8px;
+    margin: 30px 0;
+    box-shadow: var(--sombra);
 }
 
-/* =========================================
-   GALERIA DE FOTOS
-========================================= */
+/* ==================================================
+   11. GALERIA DE IMAGENS
+================================================== */
 
 .gallery {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
+    gap: 25px;
 }
 
 .gallery figure {
     background: var(--branco);
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
     overflow: hidden;
+    border-radius: 6px;
+    box-shadow: var(--sombra);
 }
 
 .gallery img {
     width: 100%;
-    height: 280px;
+    height: 290px;
     object-fit: cover;
-    display: block;
-    transition: 0.4s;
+    transition: transform 0.5s ease;
 }
 
 .gallery figure:hover img {
-    transform: scale(1.04);
+    transform: scale(1.06);
 }
 
 .gallery figcaption {
-    padding: 15px;
-    font-weight: 700;
+    padding: 18px;
     color: var(--verde);
+    font-weight: 700;
+    font-size: 14px;
 }
 
 .image-note {
-    color: #777777;
-    font-size: 13px;
     margin-top: 20px;
+    color: var(--cinza);
+    font-size: 13px;
 }
 
-/* =========================================
-   CONTATO
-========================================= */
+/* ==================================================
+   12. CONTATO
+================================================== */
 
 .contact-layout {
     display: grid;
@@ -409,77 +504,123 @@ h2 {
 .contact-form {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
 }
 
 .contact-form label {
-    font-weight: 700;
     color: var(--verde);
+    font-weight: 700;
 }
 
 .contact-form input,
 .contact-form textarea {
     width: 100%;
-    padding: 14px;
+    padding: 15px;
+
     border: 1px solid #d8d3c9;
+    border-radius: 5px;
+
     background: var(--branco);
-    border-radius: 4px;
-    font: inherit;
+    color: var(--texto);
+
+    outline: none;
 }
 
 .contact-form textarea {
-    min-height: 140px;
+    min-height: 150px;
     resize: vertical;
 }
 
 .contact-form input:focus,
 .contact-form textarea:focus {
-    outline: 2px solid var(--dourado);
-    border-color: transparent;
+    border-color: var(--dourado);
+    box-shadow: 0 0 0 3px rgba(201, 155, 84, 0.15);
 }
 
 #form-status {
     font-size: 14px;
+    margin-top: 10px;
 }
-
-/* LINKS DE REFERÊNCIA */
 
 .reference-links {
     display: flex;
     flex-direction: column;
-    gap: 15px;
-    margin-top: 20px;
+    gap: 16px;
+    margin-top: 25px;
+}
+
+.reference-links a {
     color: var(--verde);
     font-weight: 700;
+    transition: var(--transicao);
 }
 
 .reference-links a:hover {
     color: var(--dourado);
 }
 
-/* =========================================
-   RODAPÉ
-========================================= */
+/* ==================================================
+   13. RODAPÉ
+================================================== */
 
 footer {
     background: var(--verde-escuro);
     color: #dddddd;
-    padding: 35px 7%;
+
+    padding: 40px 8%;
+
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 20px;
+    justify-content: space-between;
+    gap: 25px;
     flex-wrap: wrap;
+
     font-size: 13px;
 }
 
 footer a {
     color: var(--dourado);
+    transition: var(--transicao);
 }
 
-/* =========================================
-   RESPONSIVIDADE - TABLETS
-========================================= */
+footer a:hover {
+    color: var(--branco);
+}
+
+/* ==================================================
+   14. TABLETS
+================================================== */
+
+@media (max-width: 1000px) {
+
+    .topbar {
+        padding: 15px 5%;
+    }
+
+    .menu {
+        gap: 18px;
+    }
+
+    .intro {
+        gap: 35px;
+    }
+
+    .section {
+        padding: 75px 7%;
+    }
+
+    .cards {
+        gap: 18px;
+    }
+
+    .card {
+        padding: 28px 23px;
+    }
+}
+
+/* ==================================================
+   15. MENU MOBILE
+================================================== */
 
 @media (max-width: 850px) {
 
@@ -489,16 +630,23 @@ footer a {
 
     .menu {
         display: none;
+
         position: absolute;
         top: 100%;
         left: 0;
+
         width: 100%;
-        background: var(--fundo);
+
         padding: 25px 7%;
+
+        background: var(--fundo);
+
         flex-direction: column;
         align-items: flex-start;
         gap: 20px;
+
         border-bottom: 1px solid #ddd6c9;
+        box-shadow: var(--sombra);
     }
 
     .menu.open {
@@ -510,47 +658,60 @@ footer a {
         grid-template-columns: 1fr;
     }
 
+    .intro-image img {
+        height: 350px;
+    }
+
     .cards,
     .gallery {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .section {
-        padding: 65px 7%;
-    }
-
     .hero {
-        min-height: 570px;
-        padding: 60px 7%;
+        min-height: 580px;
+        padding: 70px 7%;
     }
 }
 
-/* =========================================
-   RESPONSIVIDADE - CELULARES
-========================================= */
+/* ==================================================
+   16. CELULARES
+================================================== */
 
 @media (max-width: 550px) {
 
     .topbar {
-        padding: 15px 6%;
+        min-height: 72px;
+        padding: 12px 6%;
     }
 
     .logo {
-        font-size: 23px;
+        font-size: 24px;
     }
 
     .hero {
-        min-height: 550px;
-        padding: 50px 7%;
+        min-height: 540px;
+        padding: 55px 7%;
         background-position: center;
     }
 
     .hero h1 {
-        font-size: 43px;
+        font-size: 42px;
     }
 
     .hero p {
         font-size: 15px;
+    }
+
+    .section {
+        padding: 60px 7%;
+    }
+
+    h2 {
+        font-size: 32px;
+    }
+
+    .intro-image img {
+        height: 270px;
     }
 
     .cards,
@@ -558,28 +719,53 @@ footer a {
         grid-template-columns: 1fr;
     }
 
-    .intro img {
-        height: 280px;
+    .card {
+        padding: 30px;
     }
 
     .article-image {
-        height: 280px;
+        height: 270px;
     }
 
     .page-banner {
-        padding: 70px 7%;
-    }
-
-    .section {
-        padding: 55px 7%;
+        padding: 75px 7%;
     }
 
     .quote {
-        padding: 60px 7%;
+        padding: 65px 7%;
+    }
+
+    .contact-layout {
+        gap: 40px;
     }
 
     footer {
         flex-direction: column;
         text-align: center;
+        padding: 35px 7%;
     }
 }
+
+/* ==================================================
+   17. ACESSIBILIDADE
+================================================== */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--dourado);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+

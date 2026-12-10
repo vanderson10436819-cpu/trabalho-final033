@@ -2,62 +2,70 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Galeria de imagens da Pedra do Caladão e das paisagens naturais de Carlos Chagas.">
-    <title>Galeria | Caladão</title>
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Galeria de imagens do Caladão e das belezas naturais de Carlos Chagas, Minas Gerais.">
+<title>Galeria | Caladão</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/script.js" defer></script>
 </head>
 <body>
 <header class="topbar">
-    <a href="index.html" class="logo">CALADÃO<span>.</span></a>
-    <button class="menu-toggle" aria-label="Abrir menu">☰</button>
-    <nav class="menu">
-        <a href="index.html">Início</a>
-        <a href="historia.html">História</a>
-        <a href="atrativos.html">Atrativos</a>
-        <a href="reportagem.html">Reportagem</a>
-        <a href="galeria.html">Galeria</a>
-        <a href="contato.html">Contato</a>
-    </nav>
+<a href="index.html" class="brand"><img src="img/logo-escola.png" alt="Logo da Escola Estadual Dr. João Beraldo"><span>CALADÃO <small>CARLOS CHAGAS - MG</small></span></a>
+<button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+<nav class="nav" id="nav">
+<a href="index.html">Início</a><a href="historia.html">História</a><a href="atrativos.html">Atrativos</a><a href="reportagem.html">Reportagem</a><a class="active" href="galeria.html">Galeria</a>
+</nav>
 </header>
 
 <main>
-    <section class="page-banner">
-        <span class="subtitle">REGISTROS DA NATUREZA</span>
-        <h1>Galeria de imagens</h1>
-        <p>Conheça um pouco da paisagem que torna a região especial.</p>
-    </section>
+<section class="page-hero gallery-hero">
+<div class="page-hero-content">
+<span class="eyebrow">REGISTROS E PAISAGENS</span>
+<h1>Galeria de imagens</h1>
+<p>Um olhar sobre as belezas de Carlos Chagas.</p>
+</div>
+</section>
 
-    <section class="section">
-        <div class="gallery">
-            <figure>
-                <img src="https://3.bp.blogspot.com/-8mYW0AQFNr8/U3KiqCCLlQI/AAAAAAAAAzg/CNnFkmfARes/s1600/Pedra%2Bdo%2BCalad%C3%A3o.jpg" alt="Pedra do Caladão">
-                <figcaption>Pedra do Caladão</figcaption>
-            </figure>
+<section class="section">
+<div class="section-heading reveal">
+<span class="eyebrow">GALERIA VISUAL</span>
+<h2>Natureza em imagens</h2>
+<p>Clique nas fotografias para ampliar.</p>
+</div>
 
-            <figure>
-                <img src="https://1.bp.blogspot.com/-0N7oVTOd6bc/U_zr7u83yeI/AAAAAAAADzg/0UsyB5iIuXY/s1600/bahia%2B105.jpg" alt="Paisagem rochosa da região">
-                <figcaption>Paisagem natural da região</figcaption>
-            </figure>
+<div class="gallery-grid">
+<button class="gallery-card reveal" data-image="img/caladao.jpg" aria-label="Ampliar imagem do Caladão">
+<img src="img/caladao.jpg" alt="Paisagem do Caladão">
+<span>Caladão</span>
+</button>
+<button class="gallery-card reveal" data-image="img/paisagem.jpg" aria-label="Ampliar imagem da paisagem">
+<img src="img/paisagem.jpg" alt="Paisagem natural da região">
+<span>Paisagem natural</span>
+</button>
+<button class="gallery-card reveal" data-image="img/caladao.jpg" aria-label="Ampliar vista do Caladão">
+<img src="img/caladao.jpg" alt="Vista panorâmica do Caladão">
+<span>Vista panorâmica</span>
+</button>
+<button class="gallery-card reveal" data-image="img/paisagem.jpg" aria-label="Ampliar imagem da natureza">
+<img src="img/paisagem.jpg" alt="Natureza em Carlos Chagas">
+<span>Natureza</span>
+</button>
+</div>
 
-            <figure>
-                <img src="https://2.bp.blogspot.com/_yQaCEHmmQZ4/TKKmlMFzqsI/AAAAAAAAAG4/zLzquBM8BPE/s1600/kaladao.bmp" alt="Paisagem da região do Caladão">
-                <figcaption>Região do Caladão</figcaption>
-            </figure>
-        </div>
-        <p class="image-note">
-            As imagens dependem da disponibilidade dos sites de origem.
-            Para publicação definitiva, prefira fotografias próprias ou
-            imagens com autorização de uso.
-        </p>
-    </section>
+<div class="gallery-note">
+<strong>Compartilhe a beleza da nossa cidade.</strong>
+<p>Utilize fotografias próprias ou imagens autorizadas. Identifique os locais corretamente e respeite os direitos de quem produziu cada fotografia.</p>
+</div>
+</section>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+<button class="lightbox-close" id="lightboxClose" aria-label="Fechar imagem">×</button>
+<img id="lightboxImage" src="" alt="Imagem ampliada">
+</div>
 </main>
 
-<footer>
-    <p>© 2026 Caladão — Carlos Chagas - MG.</p>
-    <a href="https://escolaestadualdrjoaoberaldo.com/" target="_blank" rel="noopener">Escola Estadual Dr. João Beraldo</a>
-</footer>
-<script src="js/script.js"></script>
+<footer class="footer"><div class="footer-inner"><div><h3>CALADÃO</h3><p>Valorizando as belezas de Carlos Chagas.</p></div><div><h4>NAVEGAÇÃO</h4><a href="index.html">Início</a><a href="historia.html">História</a><a href="atrativos.html">Atrativos</a><a href="reportagem.html">Reportagem</a></div><div><h4>ESCOLA</h4><a href="https://escolaestadualdrjoaoberaldo.com/" target="_blank" rel="noopener">Dr. João Beraldo ↗</a></div></div><div class="footer-bottom">© 2026 Projeto Caladão · Carlos Chagas - MG</div></footer>
 </body>
 </html>

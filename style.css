@@ -1,28 +1,14 @@
 
-/* ==================================================
-   CALADÃO | CARLOS CHAGAS - MG
-   DESIGN MODERNO E RESPONSIVO
-================================================== */
-
-/* FONTES */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap');
-
-/* ==================================================
-   1. VARIÁVEIS E RESET
-================================================== */
-
 :root {
     --verde: #183b32;
     --verde-escuro: #102820;
-    --verde-claro: #315d4e;
+    --verde-claro: #315b4b;
     --dourado: #c99b54;
     --areia: #e9dfce;
     --fundo: #f7f5ef;
     --texto: #292b27;
-    --branco: #ffffff;
-    --cinza: #66665f;
-    --sombra: 0 10px 35px rgba(0, 0, 0, 0.08);
-    --transicao: all 0.3s ease;
+    --branco: #fff;
+    --sombra: 0 15px 40px rgba(16, 40, 32, .10);
 }
 
 * {
@@ -33,259 +19,211 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
 }
 
 body {
-    font-family: "DM Sans", Arial, sans-serif;
+    font-family: "DM Sans", sans-serif;
     color: var(--texto);
     background: var(--fundo);
     line-height: 1.7;
-    overflow-x: hidden;
-}
-
-img {
-    max-width: 100%;
-    display: block;
 }
 
 a {
-    color: inherit;
     text-decoration: none;
+    color: inherit;
 }
 
-button,
-input,
-textarea {
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button {
     font: inherit;
 }
 
-/* ==================================================
-   2. MENU DE NAVEGAÇÃO
-================================================== */
+/* CABEÇALHO */
 
 .topbar {
-    width: 100%;
-    min-height: 82px;
-    padding: 15px 8%;
+    height: 88px;
+    padding: 0 7%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-
-    background: rgba(247, 245, 239, 0.97);
-    backdrop-filter: blur(12px);
-
+    background: rgba(247, 245, 239, .97);
     position: sticky;
     top: 0;
-    z-index: 1000;
-
-    border-bottom: 1px solid #ddd6c9;
+    z-index: 100;
+    border-bottom: 1px solid rgba(24, 59, 50, .1);
+    backdrop-filter: blur(15px);
 }
 
-.logo {
-    font-family: "Playfair Display", serif;
-    font-size: 29px;
-    font-weight: 800;
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     color: var(--verde);
-    letter-spacing: -1px;
+    font-weight: 800;
+    font-size: 19px;
+    letter-spacing: 1px;
 }
 
-.logo span {
-    color: var(--dourado);
+.brand img {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
 }
 
-.menu {
+.brand small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #8c7656;
+}
+
+.nav {
     display: flex;
     align-items: center;
     gap: 30px;
 }
 
-.menu a {
-    position: relative;
-    font-size: 14px;
+.nav a {
+    font-size: 13px;
     font-weight: 700;
-    color: var(--verde);
-    transition: var(--transicao);
+    color: #536057;
+    transition: .3s;
+    position: relative;
 }
 
-.menu a::after {
+.nav a:hover,
+.nav a.active {
+    color: var(--verde);
+}
+
+.nav a.active::after {
     content: "";
     position: absolute;
-    left: 0;
-    bottom: -7px;
-    width: 0;
+    width: 100%;
     height: 2px;
     background: var(--dourado);
-    transition: var(--transicao);
-}
-
-.menu a:hover {
-    color: var(--dourado);
-}
-
-.menu a:hover::after,
-.menu a.active::after {
-    width: 100%;
+    bottom: -9px;
+    left: 0;
 }
 
 .menu-toggle {
     display: none;
+    border: 0;
     background: transparent;
-    border: none;
     color: var(--verde);
-    font-size: 28px;
+    font-size: 27px;
     cursor: pointer;
 }
 
-/* ==================================================
-   3. BANNER PRINCIPAL
-================================================== */
+/* BANNER PRINCIPAL */
 
 .hero {
-    min-height: 680px;
-    width: 100%;
-
+    min-height: 650px;
+    background:
+        linear-gradient(90deg, rgba(8, 28, 22, .88), rgba(8, 28, 22, .22)),
+        url("../img/caladao.jpg") center/cover no-repeat;
+    position: relative;
     display: flex;
     align-items: center;
-
-    padding: 90px 10%;
-
-    position: relative;
-
-    background-color: var(--verde-escuro);
-
-    background-image:
-        linear-gradient(
-            90deg,
-            rgba(10, 30, 23, 0.92) 0%,
-            rgba(10, 30, 23, 0.70) 50%,
-            rgba(10, 30, 23, 0.20) 100%
-        ),
-        url("https://3.bp.blogspot.com/-8mYW0AQFNr8/U3KiqCCLlQI/AAAAAAAAAzg/CNnFkmfARes/s1600/Pedra%2Bdo%2BCalad%C3%A3o.jpg");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    padding: 80px 10%;
+    color: white;
 }
 
 .hero-content {
-    max-width: 720px;
-    color: var(--branco);
     position: relative;
+    max-width: 720px;
     z-index: 2;
 }
 
-.tag,
-.subtitle {
-    display: inline-block;
+.eyebrow {
+    display: block;
     color: var(--dourado);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: 3px;
-    text-transform: uppercase;
+    margin-bottom: 18px;
 }
 
-.hero h1 {
+.hero h1,
+.page-hero h1 {
     font-family: "Playfair Display", serif;
-    font-size: clamp(42px, 6vw, 76px);
-    font-weight: 700;
+    font-size: clamp(43px, 6vw, 76px);
     line-height: 1.12;
-    margin: 25px 0;
-    color: var(--branco);
+    margin-bottom: 23px;
 }
 
-.hero p {
-    max-width: 570px;
+.hero h1 em,
+.page-hero h1 em {
+    color: var(--dourado);
+    font-style: normal;
+}
+
+.hero-content p {
+    max-width: 560px;
+    color: rgba(255,255,255,.85);
     font-size: 17px;
-    line-height: 1.8;
-    color: #eeeeee;
-    margin-bottom: 35px;
 }
 
-/* ==================================================
-   4. BOTÕES
-================================================== */
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+}
 
 .btn {
+    padding: 14px 24px;
+    border-radius: 4px;
     display: inline-block;
-    padding: 15px 30px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .3s;
+}
 
+.btn-gold {
     background: var(--dourado);
     color: var(--verde-escuro);
-
-    border-radius: 4px;
-    border: 2px solid var(--dourado);
-
-    font-weight: 800;
-    font-size: 14px;
-
-    transition: var(--transicao);
 }
 
-.btn:hover {
-    background: transparent;
-    color: var(--branco);
-    transform: translateY(-4px);
+.btn-gold:hover {
+    background: #e0b976;
+    transform: translateY(-3px);
 }
 
-.text-link {
-    display: inline-block;
-    margin-top: 15px;
+.btn-outline {
+    border: 1px solid rgba(255,255,255,.7);
+    color: white;
+}
 
+.btn-outline:hover {
+    background: white;
     color: var(--verde);
-    font-weight: 800;
-    font-size: 13px;
-
-    transition: var(--transicao);
 }
 
-.text-link:hover {
-    color: var(--dourado);
-    transform: translateX(5px);
+.hero-location {
+    position: absolute;
+    right: 7%;
+    bottom: 32px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: white;
 }
 
-/* ==================================================
-   5. CONFIGURAÇÃO DAS SEÇÕES
-================================================== */
+/* SEÇÕES */
 
 .section {
-    width: 100%;
-    padding: 100px 10%;
+    padding: 100px 9%;
 }
-
-h2 {
-    font-family: "Playfair Display", serif;
-    font-size: clamp(30px, 4vw, 45px);
-    line-height: 1.2;
-    color: var(--verde);
-    margin: 20px 0;
-}
-
-.section-title {
-    max-width: 750px;
-    margin: 0 auto 45px;
-    text-align: center;
-}
-
-/* ==================================================
-   6. SEÇÃO DE APRESENTAÇÃO
-================================================== */
 
 .intro {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    gap: 75px;
     align-items: center;
-    gap: 65px;
-}
-
-.intro h2 {
-    max-width: 600px;
-}
-
-.intro p {
-    color: var(--cinza);
-    font-size: 15px;
-    margin-bottom: 20px;
 }
 
 .intro-image {
@@ -294,478 +232,718 @@ h2 {
 
 .intro-image img {
     width: 100%;
-    height: 420px;
+    height: 440px;
     object-fit: cover;
-    object-position: center;
-    border-radius: 8px;
+    border-radius: 4px;
     box-shadow: var(--sombra);
 }
 
-/* ==================================================
-   7. SEÇÃO DE DESTAQUES
-================================================== */
+.image-tag {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: var(--verde);
+    color: white;
+    padding: 12px 18px;
+    font-size: 11px;
+}
 
-.highlights {
-    background: var(--areia);
+.intro-text h2,
+.section-heading h2,
+.article-content h2,
+.school-banner h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+    color: var(--verde);
+    margin-bottom: 22px;
+}
+
+.intro-text p,
+.article-content p {
+    font-size: 14px;
+    color: #687169;
+    margin-bottom: 18px;
+}
+
+.text-link {
+    display: inline-block;
+    color: var(--verde);
+    font-size: 13px;
+    font-weight: 800;
+    margin-top: 15px;
+}
+
+.text-link:hover {
+    color: #b27d36;
+}
+
+/* INDICADORES */
+
+.stats {
+    background: var(--verde);
+    padding: 42px 8%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     text-align: center;
+    color: white;
+}
+
+.stats div {
+    border-right: 1px solid rgba(255,255,255,.15);
+}
+
+.stats div:last-child {
+    border: none;
+}
+
+.stats strong {
+    display: block;
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+    color: var(--dourado);
+}
+
+.stats span {
+    font-size: 11px;
+    color: #d1d9d2;
+}
+
+/* CARDS */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.section-heading p {
+    color: #778078;
+    font-size: 14px;
 }
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
-    text-align: left;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
 }
 
-.card {
-    background: var(--fundo);
-    padding: 38px 32px;
-
-    border-radius: 6px;
-    border-bottom: 4px solid var(--dourado);
-
-    box-shadow: var(--sombra);
-
-    transition: var(--transicao);
+.feature-card {
+    padding: 36px 30px;
+    background: white;
+    border: 1px solid #ece9e0;
+    border-radius: 5px;
+    transition: .35s;
+    box-shadow: 0 5px 20px rgba(0,0,0,.025);
 }
 
-.card:hover {
+.feature-card:hover {
     transform: translateY(-9px);
-    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.12);
+    box-shadow: var(--sombra);
+    border-color: var(--dourado);
 }
 
-.card-number {
+.card-icon {
+    display: block;
+    font-size: 32px;
     color: var(--dourado);
+    margin-bottom: 18px;
+}
+
+.feature-card h3 {
+    color: var(--verde);
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
     font-size: 13px;
+    color: #737b73;
+}
+
+/* FRASE */
+
+.quote-section {
+    padding: 100px 10%;
+    background: var(--verde-escuro);
+    text-align: center;
+    color: white;
+}
+
+.quote-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.quote-content > span {
+    font-family: Georgia, serif;
+    font-size: 80px;
+    color: var(--dourado);
+    line-height: 1;
+}
+
+.quote-content h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(26px, 4vw, 40px);
+    line-height: 1.4;
+}
+
+.quote-content p {
+    color: var(--dourado);
+    margin-top: 24px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* ESCOLA */
+
+.school-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    background: var(--areia);
+}
+
+.school-banner h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.school-banner p {
+    color: #6e7168;
+    font-size: 14px;
+}
+
+/* PÁGINAS INTERNAS */
+
+.page-hero {
+    min-height: 380px;
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+    color: white;
+}
+
+.history-hero {
+    background-image: linear-gradient(90deg,rgba(8,28,22,.88),rgba(8,28,22,.35)),url("../img/paisagem.jpg");
+}
+
+.attractions-hero {
+    background-image: linear-gradient(90deg,rgba(8,28,22,.88),rgba(8,28,22,.35)),url("../img/caladao.jpg");
+}
+
+.news-hero {
+    background-image: linear-gradient(90deg,rgba(8,28,22,.9),rgba(8,28,22,.4)),url("../img/paisagem.jpg");
+}
+
+.gallery-hero {
+    background-image: linear-gradient(90deg,rgba(8,28,22,.88),rgba(8,28,22,.3)),url("../img/caladao.jpg");
+}
+
+.page-hero-content {
+    max-width: 760px;
+}
+
+.page-hero h1 {
+    font-size: clamp(38px, 5vw, 60px);
+}
+
+.page-hero p {
+    color: rgba(255,255,255,.85);
+}
+
+/* HISTÓRIA */
+
+.article-layout {
+    display: grid;
+    grid-template-columns: 1.5fr .8fr;
+    gap: 70px;
+}
+
+.article-content h2 {
+    font-size: 31px;
+    margin-top: 25px;
+}
+
+.article-aside img {
+    width: 100%;
+    height: 310px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.aside-card {
+    background: var(--verde);
+    padding: 28px;
+    margin-top: 18px;
+    color: white;
+}
+
+.aside-card h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+}
+
+.aside-card p {
+    font-size: 13px;
+    color: #d5ddd6;
+}
+
+.highlight-section {
+    background: var(--verde);
+    color: white;
+    text-align: center;
+}
+
+.highlight-section .narrow {
+    max-width: 850px;
+    margin: auto;
+}
+
+.highlight-section h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(30px, 4vw, 44px);
+    margin-bottom: 18px;
+}
+
+.highlight-section p {
+    color: #d3ddd4;
+    font-size: 14px;
+}
+
+/* ATRATIVOS */
+
+.attraction-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.attraction-card {
+    background: white;
+    overflow: hidden;
+    border-radius: 5px;
+    box-shadow: var(--sombra);
+}
+
+.attraction-card img {
+    height: 245px;
+    width: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.attraction-card:hover img {
+    transform: scale(1.05);
+}
+
+.attraction-card div {
+    padding: 25px;
+}
+
+.attraction-card span {
+    color: #b48747;
+    font-size: 10px;
     font-weight: 800;
     letter-spacing: 2px;
 }
 
-.card h3 {
+.attraction-card h3 {
+    color: var(--verde);
     font-family: "Playfair Display", serif;
-    font-size: 25px;
-    color: var(--verde);
-    margin: 18px 0;
+    font-size: 23px;
+    margin: 8px 0;
 }
 
-.card p {
-    color: var(--cinza);
-    font-size: 14px;
-    margin-bottom: 25px;
+.attraction-card p {
+    color: #727970;
+    font-size: 13px;
 }
 
-.card a {
-    display: inline-block;
-    color: var(--verde);
-    font-weight: 800;
-    font-size: 14px;
-    transition: var(--transicao);
+.benefits {
+    padding-top: 70px;
 }
 
-.card a:hover {
-    color: var(--dourado);
+/* REPORTAGEM */
+
+.news-container {
+    padding: 80px 20px;
 }
 
-/* ==================================================
-   8. FRASE DE DESTAQUE
-================================================== */
-
-.quote {
-    background: var(--verde);
-    padding: 90px 10%;
-    text-align: center;
-    color: var(--branco);
-}
-
-.quote p {
+.news-article {
     max-width: 850px;
-    margin: 0 auto 25px;
-
-    font-family: "Playfair Display", serif;
-    font-size: clamp(25px, 4vw, 42px);
-    line-height: 1.4;
+    margin: auto;
 }
 
-.quote span {
-    color: var(--dourado);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 3px;
-}
-
-/* ==================================================
-   9. BANNER DAS PÁGINAS INTERNAS
-================================================== */
-
-.page-banner {
-    background:
-        linear-gradient(
-            110deg,
-            var(--verde-escuro),
-            var(--verde)
-        );
-
-    padding: 110px 10%;
-    color: var(--branco);
-}
-
-.page-banner h1 {
-    font-family: "Playfair Display", serif;
-    font-size: clamp(40px, 6vw, 66px);
-    line-height: 1.15;
-    margin: 20px 0;
-}
-
-.page-banner p {
-    color: #e0e0e0;
-    max-width: 650px;
-}
-
-/* ==================================================
-   10. ARTIGOS E REPORTAGENS
-================================================== */
-
-.article {
-    max-width: 1100px;
-    margin: 0 auto;
-}
-
-.article h2 {
-    margin-top: 40px;
-}
-
-.article p {
-    color: var(--cinza);
-    margin-bottom: 22px;
-    font-size: 16px;
-}
-
-.article-image {
-    width: 100%;
-    height: 450px;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 8px;
-    margin: 30px 0;
-    box-shadow: var(--sombra);
-}
-
-/* ==================================================
-   11. GALERIA DE IMAGENS
-================================================== */
-
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
-}
-
-.gallery figure {
-    background: var(--branco);
-    overflow: hidden;
-    border-radius: 6px;
-    box-shadow: var(--sombra);
-}
-
-.gallery img {
-    width: 100%;
-    height: 290px;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-}
-
-.gallery figure:hover img {
-    transform: scale(1.06);
-}
-
-.gallery figcaption {
-    padding: 18px;
-    color: var(--verde);
-    font-weight: 700;
-    font-size: 14px;
-}
-
-.image-note {
-    margin-top: 20px;
-    color: var(--cinza);
-    font-size: 13px;
-}
-
-/* ==================================================
-   12. CONTATO
-================================================== */
-
-.contact-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 70px;
-}
-
-.contact-form {
+.news-meta {
     display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.contact-form label {
-    color: var(--verde);
-    font-weight: 700;
-}
-
-.contact-form input,
-.contact-form textarea {
-    width: 100%;
-    padding: 15px;
-
-    border: 1px solid #d8d3c9;
-    border-radius: 5px;
-
-    background: var(--branco);
-    color: var(--texto);
-
-    outline: none;
-}
-
-.contact-form textarea {
-    min-height: 150px;
-    resize: vertical;
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-    border-color: var(--dourado);
-    box-shadow: 0 0 0 3px rgba(201, 155, 84, 0.15);
-}
-
-#form-status {
-    font-size: 14px;
-    margin-top: 10px;
-}
-
-.reference-links {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-top: 25px;
-}
-
-.reference-links a {
-    color: var(--verde);
-    font-weight: 700;
-    transition: var(--transicao);
-}
-
-.reference-links a:hover {
-    color: var(--dourado);
-}
-
-/* ==================================================
-   13. RODAPÉ
-================================================== */
-
-footer {
-    background: var(--verde-escuro);
-    color: #dddddd;
-
-    padding: 40px 8%;
-
-    display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 25px;
-    flex-wrap: wrap;
+    color: #a37b40;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    border-bottom: 1px solid #ddd8cb;
+    padding-bottom: 17px;
+}
 
+.news-article h2 {
+    font-family: "Playfair Display", serif;
+    color: var(--verde);
+    font-size: clamp(30px, 4vw, 45px);
+    line-height: 1.25;
+    margin: 30px 0 15px;
+}
+
+.news-lead {
+    font-size: 17px;
+    color: #737a72;
+    margin-bottom: 28px;
+}
+
+.news-main-image {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    margin-bottom: 30px;
+    border-radius: 5px;
+}
+
+.news-article > p:not(.news-lead) {
+    font-size: 15px;
+    line-height: 2;
+    color: #626b63;
+    margin-bottom: 22px;
+}
+
+.news-article h3 {
+    font-family: "Playfair Display", serif;
+    color: var(--verde);
+    font-size: 26px;
+    margin: 35px 0 12px;
+}
+
+.news-article blockquote {
+    border-left: 4px solid var(--dourado);
+    background: #eee8dc;
+    padding: 28px;
+    margin: 35px 0;
+    font-family: "Playfair Display", serif;
+    font-size: 22px;
+    color: var(--verde);
+}
+
+.news-source {
+    border-top: 1px solid #ddd8cb;
+    padding-top: 20px;
+    font-size: 12px;
+    color: #747b73;
+}
+
+/* GALERIA */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.gallery-card {
+    position: relative;
+    height: 330px;
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+    background: var(--verde);
+    border-radius: 5px;
+    text-align: left;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.08);
+    opacity: .75;
+}
+
+.gallery-card span {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    color: white;
+    font-weight: 800;
+    font-size: 16px;
+    text-shadow: 0 2px 8px #000;
+}
+
+.gallery-note {
+    margin-top: 35px;
+    padding: 25px;
+    background: var(--areia);
+    border-left: 4px solid var(--dourado);
+}
+
+.gallery-note p {
+    color: #687169;
     font-size: 13px;
+    margin-top: 5px;
 }
 
-footer a {
+/* AMPLIAR IMAGEM */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.93);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    border: none;
+    background: none;
+    font-size: 42px;
+    cursor: pointer;
+}
+
+/* RODAPÉ */
+
+.footer {
+    background: #0b2019;
+    color: white;
+    padding: 65px 9% 20px;
+}
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 45px;
+}
+
+.footer h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 27px;
     color: var(--dourado);
-    transition: var(--transicao);
 }
 
-footer a:hover {
-    color: var(--branco);
+.footer h4 {
+    font-size: 11px;
+    color: var(--dourado);
+    letter-spacing: 2px;
+    margin-bottom: 17px;
 }
 
-/* ==================================================
-   14. TABLETS
-================================================== */
+.footer p {
+    font-size: 13px;
+    color: #b7c2b9;
+    max-width: 300px;
+}
 
-@media (max-width: 1000px) {
+.footer a {
+    display: block;
+    font-size: 12px;
+    color: #c3cec5;
+    margin-bottom: 9px;
+}
 
+.footer a:hover {
+    color: var(--dourado);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.12);
+    text-align: center;
+    padding-top: 20px;
+    font-size: 11px;
+    color: #8e9d91;
+}
+
+/* ANIMAÇÕES */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
     .topbar {
-        padding: 15px 5%;
+        padding: 0 5%;
     }
-
-    .menu {
-        gap: 18px;
-    }
-
-    .intro {
-        gap: 35px;
-    }
-
-    .section {
-        padding: 75px 7%;
-    }
-
-    .cards {
-        gap: 18px;
-    }
-
-    .card {
-        padding: 28px 23px;
-    }
-}
-
-/* ==================================================
-   15. MENU MOBILE
-================================================== */
-
-@media (max-width: 850px) {
 
     .menu-toggle {
         display: block;
     }
 
-    .menu {
+    .nav {
         display: none;
-
         position: absolute;
-        top: 100%;
+        top: 88px;
         left: 0;
-
         width: 100%;
-
-        padding: 25px 7%;
-
         background: var(--fundo);
-
+        padding: 25px 7%;
         flex-direction: column;
         align-items: flex-start;
-        gap: 20px;
-
-        border-bottom: 1px solid #ddd6c9;
+        gap: 22px;
         box-shadow: var(--sombra);
     }
 
-    .menu.open {
+    .nav.open {
         display: flex;
     }
 
+    .nav a.active::after {
+        display: none;
+    }
+
     .intro,
-    .contact-layout {
+    .article-layout {
         grid-template-columns: 1fr;
-    }
-
-    .intro-image img {
-        height: 350px;
-    }
-
-    .cards,
-    .gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .hero {
-        min-height: 580px;
-        padding: 70px 7%;
-    }
-}
-
-/* ==================================================
-   16. CELULARES
-================================================== */
-
-@media (max-width: 550px) {
-
-    .topbar {
-        min-height: 72px;
-        padding: 12px 6%;
-    }
-
-    .logo {
-        font-size: 24px;
-    }
-
-    .hero {
-        min-height: 540px;
-        padding: 55px 7%;
-        background-position: center;
-    }
-
-    .hero h1 {
-        font-size: 42px;
-    }
-
-    .hero p {
-        font-size: 15px;
-    }
-
-    .section {
-        padding: 60px 7%;
-    }
-
-    h2 {
-        font-size: 32px;
-    }
-
-    .intro-image img {
-        height: 270px;
-    }
-
-    .cards,
-    .gallery {
-        grid-template-columns: 1fr;
-    }
-
-    .card {
-        padding: 30px;
-    }
-
-    .article-image {
-        height: 270px;
-    }
-
-    .page-banner {
-        padding: 75px 7%;
-    }
-
-    .quote {
-        padding: 65px 7%;
-    }
-
-    .contact-layout {
         gap: 40px;
     }
 
-    footer {
+    .cards,
+    .attraction-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .stats div:nth-child(2) {
+        border: none;
+    }
+
+    .school-banner {
+        align-items: flex-start;
         flex-direction: column;
-        text-align: center;
-        padding: 35px 7%;
     }
 }
 
-/* ==================================================
-   17. ACESSIBILIDADE
-================================================== */
+@media (max-width: 600px) {
+    .topbar {
+        height: 76px;
+    }
 
-a:focus-visible,
-button:focus-visible {
-    outline: 3px solid var(--dourado);
-    outline-offset: 4px;
+    .brand {
+        font-size: 15px;
+    }
+
+    .brand img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .nav {
+        top: 76px;
+    }
+
+    .hero {
+        min-height: 570px;
+        padding: 65px 7%;
+    }
+
+    .hero h1 {
+        font-size: 44px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .section {
+        padding: 70px 7%;
+    }
+
+    .intro-image img {
+        height: 300px;
+    }
+
+    .cards,
+    .attraction-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        padding: 35px 5%;
+    }
+
+    .stats strong {
+        font-size: 21px;
+    }
+
+    .page-hero {
+        min-height: 320px;
+        padding: 55px 7%;
+    }
+
+    .gallery-card {
+        height: 270px;
+    }
+
+    .news-container {
+        padding: 55px 7%;
+    }
+
+    .news-meta {
+        gap: 10px;
+        flex-direction: column;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer {
+        padding: 50px 7% 20px;
+    }
+
+    .lightbox {
+        padding: 15px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
     }
 }
-

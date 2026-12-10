@@ -4,103 +4,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Conheça a Pedra do Caladão, um dos símbolos naturais de Carlos Chagas, Minas Gerais. Descubra sua história, beleza e importância turística.">
-    <meta property="og:title" content="Caladão | Carlos Chagas - MG">
-    <meta property="og:description" content="Descubra a beleza e a história da Pedra do Caladão.">
+    <meta name="description" content="Conheça o Caladão, um dos cenários naturais de Carlos Chagas, Minas Gerais. História, turismo e beleza natural.">
+    <meta name="theme-color" content="#102820">
     <title>Caladão | Carlos Chagas - MG</title>
-    <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
 
 <header class="topbar">
-    <a href="index.html" class="logo">CALADÃO<span>.</span></a>
+    <a href="index.html" class="brand">
+        <img src="img/logo-escola.png" alt="Logo da Escola Estadual Dr. João Beraldo">
+        <span>CALADÃO <small>CARLOS CHAGAS - MG</small></span>
+    </a>
 
-    <button class="menu-toggle" aria-label="Abrir menu">☰</button>
+    <button class="menu-toggle" id="menuToggle"
+        aria-label="Abrir menu" aria-expanded="false">☰</button>
 
-    <nav class="menu">
-        <a href="index.html">Início</a>
+    <nav class="nav" id="nav">
+        <a class="active" href="index.html">Início</a>
         <a href="historia.html">História</a>
         <a href="atrativos.html">Atrativos</a>
         <a href="reportagem.html">Reportagem</a>
         <a href="galeria.html">Galeria</a>
-        <a href="contato.html">Contato</a>
     </nav>
 </header>
 
 <main>
     <section class="hero">
-        <div class="hero-content">
-            <span class="tag">CARLOS CHAGAS · MINAS GERAIS</span>
-            <h1>A grandiosidade da natureza em um só lugar.</h1>
+        <div class="hero-overlay"></div>
+        <div class="hero-content reveal">
+            <span class="eyebrow">UM TESOURO DE CARLOS CHAGAS</span>
+            <h1>Descubra a beleza do <em>Caladão</em></h1>
             <p>
-                Descubra a beleza, a história e a importância da Pedra do
-                Caladão, uma das paisagens naturais mais marcantes da região.
+                Natureza, paisagens e histórias que fazem parte
+                da identidade de Carlos Chagas, Minas Gerais.
             </p>
-            <a href="historia.html" class="btn">Conheça essa história</a>
+            <div class="hero-buttons">
+                <a href="historia.html" class="btn btn-gold">Conheça sua história</a>
+                <a href="galeria.html" class="btn btn-outline">Ver galeria</a>
+            </div>
         </div>
+        <span class="hero-location">⌖ Carlos Chagas · Minas Gerais</span>
     </section>
 
     <section class="intro section">
-        <div>
-            <span class="subtitle">UM PATRIMÔNIO NATURAL</span>
-            <h2>Mais que uma paisagem, um símbolo da nossa região.</h2>
-            <p>
-                A Pedra do Caladão é uma formação rochosa que chama a atenção
-                de moradores e visitantes pela sua imponência e beleza.
-                Localizada na região de Carlos Chagas, em Minas Gerais,
-                ela representa a riqueza natural e geológica do município.
-            </p>
-            <a href="atrativos.html" class="text-link">Descubra sua importância →</a>
+        <div class="intro-image reveal">
+            <img src="img/caladao.jpg" alt="Paisagem do Caladão em Carlos Chagas">
+            <span class="image-tag">Belezas de Minas Gerais</span>
         </div>
-
-        <img
-            src="https://3.bp.blogspot.com/-8mYW0AQFNr8/U3KiqCCLlQI/AAAAAAAAAzg/CNnFkmfARes/s1600/Pedra%2Bdo%2BCalad%C3%A3o.jpg"
-            alt="Formação rochosa conhecida como Pedra do Caladão">
+        <div class="intro-text reveal">
+            <span class="eyebrow">NOSSO PATRIMÔNIO NATURAL</span>
+            <h2>Um lugar que merece ser conhecido</h2>
+            <p>
+                O Caladão é um dos lugares que despertam o interesse
+                de quem deseja conhecer as paisagens e as riquezas
+                naturais de Carlos Chagas.
+            </p>
+            <p>
+                Mais do que um cenário bonito, representa uma
+                oportunidade de valorizar o território, incentivar
+                o turismo e fortalecer a relação da comunidade
+                com a natureza.
+            </p>
+            <a href="atrativos.html" class="text-link">Explore os atrativos →</a>
+        </div>
     </section>
 
-    <section class="highlights section">
-        <span class="subtitle">EXPLORE O CALADÃO</span>
-        <h2>Um lugar de beleza e história</h2>
+    <section class="stats">
+        <div><strong>MG</strong><span>Minas Gerais</span></div>
+        <div><strong>Natureza</strong><span>Beleza e paisagem</span></div>
+        <div><strong>História</strong><span>Identidade local</span></div>
+        <div><strong>Turismo</strong><span>Valorização regional</span></div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading reveal">
+            <span class="eyebrow">EXPLORE O CALADÃO</span>
+            <h2>Conheça cada detalhe</h2>
+            <p>Descubra o que torna esse lugar especial.</p>
+        </div>
 
         <div class="cards">
-            <article class="card">
-                <div class="card-number">01</div>
+            <a href="historia.html" class="feature-card reveal">
+                <span class="card-icon">◷</span>
                 <h3>História</h3>
-                <p>Conheça a origem do nome e as características dessa formação natural.</p>
-                <a href="historia.html">Saiba mais →</a>
-            </article>
+                <p>Conheça a origem e a relação do Caladão com a comunidade.</p>
+                <span class="text-link">Saiba mais →</span>
+            </a>
 
-            <article class="card">
-                <div class="card-number">02</div>
-                <h3>Turismo</h3>
-                <p>Entenda por que a região atrai pessoas interessadas em natureza e aventura.</p>
-                <a href="atrativos.html">Saiba mais →</a>
-            </article>
+            <a href="atrativos.html" class="feature-card reveal">
+                <span class="card-icon">⌖</span>
+                <h3>Atrativos</h3>
+                <p>Descubra as paisagens e as experiências ligadas ao local.</p>
+                <span class="text-link">Explorar →</span>
+            </a>
 
-            <article class="card">
-                <div class="card-number">03</div>
+            <a href="reportagem.html" class="feature-card reveal">
+                <span class="card-icon">▤</span>
                 <h3>Reportagem</h3>
-                <p>Veja uma matéria especial sobre a paisagem e sua importância.</p>
-                <a href="reportagem.html">Saiba mais →</a>
-            </article>
+                <p>Uma abordagem especial sobre turismo e valorização local.</p>
+                <span class="text-link">Ler reportagem →</span>
+            </a>
         </div>
     </section>
 
-    <section class="quote">
-        <p>“A natureza conta histórias que merecem ser conhecidas e preservadas.”</p>
-        <span>CALADÃO · CARLOS CHAGAS</span>
+    <section class="quote-section">
+        <div class="quote-content reveal">
+            <span>“</span>
+            <h2>Valorizar nossas paisagens é preservar a história e a identidade da nossa cidade.</h2>
+            <p>Caladão · Carlos Chagas, Minas Gerais</p>
+        </div>
+    </section>
+
+    <section class="school-banner section">
+        <div>
+            <span class="eyebrow">PROJETO EDUCACIONAL</span>
+            <h2>Conhecimento que valoriza nossa cidade.</h2>
+            <p>Projeto desenvolvido no contexto da Escola Estadual Dr. João Beraldo.</p>
+        </div>
+        <a href="https://escolaestadualdrjoaoberaldo.com/" target="_blank" rel="noopener" class="btn btn-gold">Conheça a escola ↗</a>
     </section>
 </main>
 
-<footer>
-    <p>© 2026 Caladão — Conheça e valorize Carlos Chagas - MG.</p>
-    <a href="https://escolaestadualdrjoaoberaldo.com/" target="_blank" rel="noopener">
-        Escola Estadual Dr. João Beraldo
-    </a>
+<footer class="footer">
+    <div class="footer-inner">
+        <div>
+            <h3>CALADÃO</h3>
+            <p>Conhecendo e valorizando as belezas de Carlos Chagas - MG.</p>
+        </div>
+        <div>
+            <h4>NAVEGAÇÃO</h4>
+            <a href="index.html">Início</a>
+            <a href="historia.html">História</a>
+            <a href="atrativos.html">Atrativos</a>
+            <a href="reportagem.html">Reportagem</a>
+            <a href="galeria.html">Galeria</a>
+        </div>
+        <div>
+            <h4>ESCOLA</h4>
+            <a href="https://escolaestadualdrjoaoberaldo.com/" target="_blank" rel="noopener">Dr. João Beraldo ↗</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 Projeto Caladão · Carlos Chagas - MG
+    </div>
 </footer>
 
-<script src="js/script.js"></script>
 </body>
 </html>

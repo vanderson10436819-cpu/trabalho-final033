@@ -1,52 +1,1091 @@
 
+/* ==========================================
+   PROJETO CALADÃO - CARLOS CHAGAS MG
+   CSS PRINCIPAL
+========================================== */
+
+/* 1. VARIÁVEIS */
+:root {
+    --verde: #183b32;
+    --verde-escuro: #102820;
+    --verde-claro: #315b4b;
+    --dourado: #c99b54;
+    --dourado-claro: #e4bd7b;
+    --areia: #e9dfce;
+    --fundo: #f7f5ef;
+    --branco: #ffffff;
+    --texto: #292b27;
+    --texto-suave: #687169;
+    --borda: #e7e2d8;
+    --sombra: 0 12px 35px rgba(16, 40, 32, .10);
+    --transicao: .3s ease;
+}
+
+/* 2. RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: "DM Sans", Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--dourado);
+    outline-offset: 4px;
+}
+
+/* 3. CABEÇALHO */
+
+.topbar {
+    width: 100%;
+    min-height: 88px;
+    padding: 12px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(247, 245, 239, .97);
+    border-bottom: 1px solid rgba(24, 59, 50, .12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
 .brand {
     display: flex;
     align-items: center;
     gap: 12px;
-    text-decoration: none;
-    color: #183b32;
-    font-family: "Playfair Display", serif;
+    flex-shrink: 0;
+    color: var(--verde);
+    font-size: 19px;
     font-weight: 800;
+    letter-spacing: 1px;
 }
 
 .brand img {
-    width: 65px;
-    height: 65px;
+    width: 55px;
+    height: 55px;
     object-fit: contain;
 }
 
 .brand span {
-    display: flex;
-    flex-direction: column;
-    font-size: 21px;
+    line-height: 1.3;
 }
 
 .brand small {
-    font-family: "DM Sans", sans-serif;
+    display: block;
+    margin-top: 4px;
+    color: #8c7656;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav a {
+    position: relative;
+    color: #536057;
+    font-size: 13px;
+    font-weight: 700;
+    transition: var(--transicao);
+}
+
+.nav a:hover,
+.nav a.active {
+    color: var(--verde);
+}
+
+.nav a::after {
+    content: "";
+    position: absolute;
+    bottom: -9px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--dourado);
+    transition: var(--transicao);
+}
+
+.nav a:hover::after,
+.nav a.active::after {
+    width: 100%;
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: transparent;
+    color: var(--verde);
+    font-size: 28px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* 4. BANNER PRINCIPAL */
+
+.hero {
+    min-height: 650px;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    color: var(--branco);
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 28, 22, .90),
+            rgba(8, 28, 22, .20)
+        ),
+        url("../img/caladao.jpg") center 50% / cover no-repeat;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+}
+
+.eyebrow {
+    display: block;
+    color: var(--dourado);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.hero h1,
+.page-hero h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.12;
+    margin-bottom: 23px;
+}
+
+.hero h1 em,
+.page-hero h1 em {
+    color: var(--dourado-claro);
+    font-style: normal;
+}
+
+.hero-content p {
+    max-width: 560px;
+    color: rgba(255, 255, 255, .88);
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.btn {
+    min-height: 48px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 13px 25px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: var(--transicao);
+}
+
+.btn-gold {
+    background: var(--dourado);
+    color: var(--verde-escuro);
+}
+
+.btn-gold:hover {
+    background: var(--dourado-claro);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 1px solid rgba(255, 255, 255, .8);
+    color: var(--branco);
+}
+
+.btn-outline:hover {
+    background: var(--branco);
+    color: var(--verde);
+}
+
+.hero-location {
+    position: absolute;
+    right: 7%;
+    bottom: 30px;
+    color: var(--branco);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* 5. SEÇÕES */
+
+.section {
+    width: 100%;
+    padding: 90px 9%;
+}
+
+.intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 65px;
+}
+
+.intro-image {
+    position: relative;
+    min-width: 0;
+}
+
+.intro-image img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 5px;
+    box-shadow: var(--sombra);
+}
+
+.image-tag {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    padding: 11px 17px;
+    background: var(--verde);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.intro-text h2,
+.section-heading h2,
+.article-content h2,
+.school-banner h2 {
+    color: var(--verde);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(29px, 4vw, 43px);
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.intro-text p,
+.article-content p {
+    margin-bottom: 18px;
+    color: var(--texto-suave);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--verde);
+    font-size: 13px;
+    font-weight: 800;
+    transition: var(--transicao);
+}
+
+.text-link:hover {
+    color: #b27d36;
+    transform: translateX(4px);
+}
+
+/* 6. INDICADORES */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    padding: 42px 8%;
+    background: var(--verde);
+    color: white;
+    text-align: center;
+}
+
+.stats div {
+    border-right: 1px solid rgba(255, 255, 255, .17);
+}
+
+.stats div:last-child {
+    border-right: none;
+}
+
+.stats strong {
+    display: block;
+    color: var(--dourado-claro);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 25px;
+}
+
+.stats span {
+    color: #d1d9d2;
+    font-size: 11px;
+}
+
+/* 7. TÍTULOS DAS SEÇÕES */
+
+.section-heading {
+    margin-bottom: 45px;
+    text-align: center;
+}
+
+.section-heading p {
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+/* 8. CARTÕES */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.feature-card {
+    display: block;
+    min-width: 0;
+    padding: 35px 30px;
+    border: 1px solid var(--borda);
+    border-radius: 5px;
+    background: white;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .025);
+    transition: var(--transicao);
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--dourado);
+    box-shadow: var(--sombra);
+}
+
+.card-icon {
+    display: block;
+    margin-bottom: 18px;
+    color: var(--dourado);
+    font-size: 32px;
+}
+
+.feature-card h3 {
+    margin-bottom: 12px;
+    color: var(--verde);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 23px;
+}
+
+.feature-card p {
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+/* 9. FRASE DE DESTAQUE */
+
+.quote-section {
+    padding: 100px 10%;
+    background: var(--verde-escuro);
+    color: white;
+    text-align: center;
+}
+
+.quote-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.quote-content > span {
+    color: var(--dourado);
+    font-family: Georgia, serif;
+    font-size: 80px;
+    line-height: 1;
+}
+
+.quote-content h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(26px, 4vw, 40px);
+    line-height: 1.4;
+}
+
+.quote-content p {
+    margin-top: 24px;
+    color: var(--dourado-claro);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* 10. ESCOLA */
+
+.school-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    background: var(--areia);
+}
+
+.school-banner > div {
+    max-width: 650px;
+}
+
+.school-banner h2 {
+    margin-bottom: 10px;
+    font-size: 32px;
+}
+
+.school-banner p {
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+/* 11. PÁGINAS INTERNAS */
+
+.page-hero {
+    min-height: 390px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+    color: white;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.page-hero-content {
+    max-width: 760px;
+}
+
+.page-hero h1 {
+    font-size: clamp(38px, 5vw, 60px);
+}
+
+.page-hero p {
+    color: rgba(255, 255, 255, .88);
+    font-size: 15px;
+}
+
+.history-hero {
+    background-image:
+        linear-gradient(90deg, rgba(8, 28, 22, .90), rgba(8, 28, 22, .35)),
+        url("../img/paisagem.jpg");
+}
+
+.attractions-hero {
+    background-image:
+        linear-gradient(90deg, rgba(8, 28, 22, .90), rgba(8, 28, 22, .35)),
+        url("../img/caladao.jpg");
+}
+
+.news-hero {
+    background-image:
+        linear-gradient(90deg, rgba(8, 28, 22, .90), rgba(8, 28, 22, .40)),
+        url("../img/paisagem.jpg");
+}
+
+.gallery-hero {
+    background-image:
+        linear-gradient(90deg, rgba(8, 28, 22, .90), rgba(8, 28, 22, .35)),
+        url("../img/caladao.jpg");
+}
+
+/* 12. HISTÓRIA */
+
+.article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(240px, .8fr);
+    gap: 60px;
+    align-items: start;
+}
+
+.article-content h2 {
+    margin-top: 25px;
+    font-size: 31px;
+}
+
+.article-aside img {
+    width: 100%;
+    height: 310px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.aside-card {
+    margin-top: 18px;
+    padding: 28px;
+    background: var(--verde);
+    color: white;
+}
+
+.aside-card h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 25px;
+}
+
+.aside-card p {
+    color: #d5ddd6;
+    font-size: 13px;
+}
+
+/* 13. DESTAQUE VERDE */
+
+.highlight-section {
+    background: var(--verde);
+    color: white;
+    text-align: center;
+}
+
+.highlight-section .narrow {
+    max-width: 850px;
+    margin: auto;
+}
+
+.highlight-section h2 {
+    margin-bottom: 18px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(30px, 4vw, 44px);
+}
+
+.highlight-section p {
+    color: #d3ddd4;
+    font-size: 14px;
+}
+
+/* 14. ATRATIVOS */
+
+.attraction-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.attraction-card {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 5px;
+    background: white;
+    box-shadow: var(--sombra);
+}
+
+.attraction-card img {
+    width: 100%;
+    height: 245px;
+    object-fit: cover;
+    transition: .5s ease;
+}
+
+.attraction-card:hover img {
+    transform: scale(1.05);
+}
+
+.attraction-card div {
+    padding: 25px;
+}
+
+.attraction-card span {
+    color: #b48747;
     font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.attraction-card h3 {
+    margin: 8px 0;
+    color: var(--verde);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 23px;
+}
+
+.attraction-card p {
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+.benefits {
+    padding-top: 70px;
+}
+
+/* 15. REPORTAGEM */
+
+.news-container {
+    width: 100%;
+    padding: 80px 20px;
+}
+
+.news-article {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+}
+
+.news-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid var(--borda);
+    color: #a37b40;
+    font-size: 10px;
+    font-weight: 800;
     letter-spacing: 1.5px;
 }
 
-.hero-photo img {
-    width: 100%;
-    height: 430px;
-    object-fit: cover;
-    border-radius: 18px;
+.news-article h2 {
+    margin: 30px 0 15px;
+    color: var(--verde);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(30px, 4vw, 45px);
+    line-height: 1.25;
 }
 
-.hero-pedra {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 40px;
+.news-lead {
+    margin-bottom: 28px;
+    color: var(--texto-suave);
+    font-size: 17px;
 }
+
+.news-main-image {
+    width: 100%;
+    max-height: 480px;
+    margin-bottom: 30px;
+    border-radius: 5px;
+    object-fit: cover;
+}
+
+.news-article > p:not(.news-lead) {
+    margin-bottom: 22px;
+    color: #626b63;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.news-article h3 {
+    margin: 35px 0 12px;
+    color: var(--verde);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 26px;
+}
+
+.news-article blockquote {
+    margin: 35px 0;
+    padding: 28px;
+    border-left: 4px solid var(--dourado);
+    background: #eee8dc;
+    color: var(--verde);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 22px;
+}
+
+.news-source {
+    padding-top: 20px;
+    border-top: 1px solid var(--borda);
+    color: var(--texto-suave);
+    font-size: 12px;
+}
+
+/* 16. GALERIA */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.gallery-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 330px;
+    overflow: hidden;
+    border: none;
+    border-radius: 5px;
+    background: var(--verde);
+    cursor: pointer;
+    text-align: left;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s ease;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.07);
+    opacity: .8;
+}
+
+.gallery-card span {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: white;
+    font-size: 16px;
+    font-weight: 800;
+    text-shadow: 0 2px 8px #000;
+}
+
+.gallery-note {
+    margin-top: 35px;
+    padding: 25px;
+    border-left: 4px solid var(--dourado);
+    background: var(--areia);
+}
+
+.gallery-note p {
+    margin-top: 5px;
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+/* 17. AMPLIAR IMAGEM */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: rgba(0, 0, 0, .93);
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 42px;
+    cursor: pointer;
+}
+
+/* 18. RODAPÉ */
+
+.footer {
+    padding: 65px 9% 20px;
+    background: #0b2019;
+    color: white;
+}
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 45px;
+}
+
+.footer h3 {
+    color: var(--dourado-claro);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 27px;
+}
+
+.footer h4 {
+    margin-bottom: 17px;
+    color: var(--dourado-claro);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.footer p {
+    max-width: 300px;
+    color: #b7c2b9;
+    font-size: 13px;
+}
+
+.footer a {
+    display: block;
+    margin-bottom: 9px;
+    color: #c3cec5;
+    font-size: 12px;
+    transition: var(--transicao);
+}
+
+.footer a:hover {
+    color: var(--dourado-claro);
+}
+
+.footer-bottom {
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    color: #8e9d91;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* 19. ANIMAÇÕES */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition:
+        opacity .7s ease,
+        transform .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 20. TABLETS */
+
+@media (max-width: 1000px) {
+    .topbar {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .nav {
+        gap: 18px;
+    }
+
+    .intro,
+    .article-layout {
+        gap: 35px;
+    }
+
+    .section {
+        padding: 75px 6%;
+    }
+}
+
+/* 21. CELULARES E TELAS MENORES */
 
 @media (max-width: 768px) {
-    .hero-pedra {
+    .topbar {
+        min-height: 78px;
+        padding: 10px 5%;
+    }
+
+    .brand {
+        font-size: 16px;
+    }
+
+    .brand img {
+        width: 47px;
+        height: 47px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+        padding: 25px 7%;
+        background: var(--fundo);
+        box-shadow: var(--sombra);
+    }
+
+    .nav.open {
+        display: flex;
+    }
+
+    .nav a.active::after {
+        display: none;
+    }
+
+    .hero {
+        min-height: 560px;
+        padding: 65px 7%;
+        background-position: center;
+    }
+
+    .hero h1 {
+        font-size: clamp(40px, 9vw, 56px);
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    .intro,
+    .article-layout {
         grid-template-columns: 1fr;
     }
 
-    .hero-photo img {
-        height: 280px;
+    .cards,
+    .attraction-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+    }
+
+    .stats div:nth-child(2) {
+        border-right: none;
+    }
+
+    .school-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
     }
 }
+
+/* 22. CELULARES PEQUENOS */
+
+@media (max-width: 520px) {
+    .hero {
+        min-height: 540px;
+    }
+
+    .hero-buttons {
+        align-items: stretch;
+        flex-direction: column;
+        max-width: 240px;
+    }
+
+    .hero-location {
+        left: 7%;
+        right: auto;
+    }
+
+    .section {
+        padding: 65px 7%;
+    }
+
+    .intro-image img {
+        height: 280px;
+    }
+
+    .cards,
+    .attraction-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        padding: 35px 5%;
+    }
+
+    .stats strong {
+        font-size: 20px;
+    }
+
+    .page-hero {
+        min-height: 320px;
+        padding: 50px 7%;
+    }
+
+    .page-hero h1 {
+        font-size: 39px;
+    }
+
+    .gallery-card {
+        height: 270px;
+    }
+
+    .news-container {
+        padding: 55px 7%;
+    }
+
+    .news-meta {
+        flex-direction: column;
+    }
+
+    .footer {
+        padding: 50px 7% 20px;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .lightbox {
+        padding: 15px;
+    }
+
+    .lightbox img {
+        max-width: 100%;
+    }
+
+    .lightbox-close {
+        top: 10px;
+        right: 18px;
+    }
+}
+
+/* 23. ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+

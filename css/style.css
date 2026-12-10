@@ -1,16 +1,27 @@
 
+/* ==========================================
+   PROJETO CALADÃO - CARLOS CHAGAS MG
+   CSS PRINCIPAL
+========================================== */
+
+/* 1. VARIÁVEIS */
 :root {
     --verde: #183b32;
     --verde-escuro: #102820;
     --verde-claro: #315b4b;
     --dourado: #c99b54;
+    --dourado-claro: #e4bd7b;
     --areia: #e9dfce;
     --fundo: #f7f5ef;
+    --branco: #ffffff;
     --texto: #292b27;
-    --branco: #fff;
-    --sombra: 0 15px 40px rgba(16, 40, 32, .10);
+    --texto-suave: #687169;
+    --borda: #e7e2d8;
+    --sombra: 0 12px 35px rgba(16, 40, 32, .10);
+    --transicao: .3s ease;
 }
 
+/* 2. RESET */
 * {
     margin: 0;
     padding: 0;
@@ -19,18 +30,15 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
-    font-family: "DM Sans", sans-serif;
-    color: var(--texto);
+    font-family: "DM Sans", Arial, sans-serif;
     background: var(--fundo);
+    color: var(--texto);
     line-height: 1.7;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
+    overflow-x: hidden;
 }
 
 img {
@@ -38,47 +46,67 @@ img {
     max-width: 100%;
 }
 
-button {
-    font: inherit;
+a {
+    text-decoration: none;
+    color: inherit;
 }
 
-/* CABEÇALHO */
+button {
+    font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--dourado);
+    outline-offset: 4px;
+}
+
+/* 3. CABEÇALHO */
 
 .topbar {
-    height: 88px;
-    padding: 0 7%;
+    width: 100%;
+    min-height: 88px;
+    padding: 12px 7%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(247, 245, 239, .97);
+    gap: 25px;
     position: sticky;
     top: 0;
-    z-index: 100;
-    border-bottom: 1px solid rgba(24, 59, 50, .1);
-    backdrop-filter: blur(15px);
+    z-index: 1000;
+    background: rgba(247, 245, 239, .97);
+    border-bottom: 1px solid rgba(24, 59, 50, .12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 .brand {
     display: flex;
     align-items: center;
     gap: 12px;
+    flex-shrink: 0;
     color: var(--verde);
-    font-weight: 800;
     font-size: 19px;
+    font-weight: 800;
     letter-spacing: 1px;
 }
 
 .brand img {
-    width: 54px;
-    height: 54px;
+    width: 55px;
+    height: 55px;
     object-fit: contain;
+}
+
+.brand span {
+    line-height: 1.3;
 }
 
 .brand small {
     display: block;
+    margin-top: 4px;
+    color: #8c7656;
     font-size: 9px;
     letter-spacing: 2px;
-    color: #8c7656;
 }
 
 .nav {
@@ -88,11 +116,11 @@ button {
 }
 
 .nav a {
+    position: relative;
+    color: #536057;
     font-size: 13px;
     font-weight: 700;
-    color: #536057;
-    transition: .3s;
-    position: relative;
+    transition: var(--transicao);
 }
 
 .nav a:hover,
@@ -100,43 +128,55 @@ button {
     color: var(--verde);
 }
 
-.nav a.active::after {
+.nav a::after {
     content: "";
     position: absolute;
-    width: 100%;
-    height: 2px;
-    background: var(--dourado);
     bottom: -9px;
     left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--dourado);
+    transition: var(--transicao);
+}
+
+.nav a:hover::after,
+.nav a.active::after {
+    width: 100%;
 }
 
 .menu-toggle {
     display: none;
-    border: 0;
+    border: none;
     background: transparent;
     color: var(--verde);
-    font-size: 27px;
+    font-size: 28px;
     cursor: pointer;
+    padding: 5px;
 }
 
-/* BANNER PRINCIPAL */
+/* 4. BANNER PRINCIPAL */
 
 .hero {
     min-height: 650px;
-    background:
-        linear-gradient(90deg, rgba(8, 28, 22, .88), rgba(8, 28, 22, .22)),
-        url("../img/caladao.jpg") center/cover no-repeat;
+    width: 100%;
     position: relative;
     display: flex;
     align-items: center;
     padding: 80px 10%;
-    color: white;
+    color: var(--branco);
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 28, 22, .90),
+            rgba(8, 28, 22, .20)
+        ),
+        url("../img/caladao.jpg") center 50% / cover no-repeat;
 }
 
 .hero-content {
     position: relative;
-    max-width: 720px;
     z-index: 2;
+    max-width: 720px;
 }
 
 .eyebrow {
@@ -150,38 +190,43 @@ button {
 
 .hero h1,
 .page-hero h1 {
-    font-family: "Playfair Display", serif;
-    font-size: clamp(43px, 6vw, 76px);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(42px, 6vw, 76px);
     line-height: 1.12;
     margin-bottom: 23px;
 }
 
 .hero h1 em,
 .page-hero h1 em {
-    color: var(--dourado);
+    color: var(--dourado-claro);
     font-style: normal;
 }
 
 .hero-content p {
     max-width: 560px;
-    color: rgba(255,255,255,.85);
+    color: rgba(255, 255, 255, .88);
     font-size: 17px;
+    line-height: 1.8;
 }
 
 .hero-buttons {
     display: flex;
-    gap: 14px;
+    align-items: center;
     flex-wrap: wrap;
+    gap: 14px;
     margin-top: 32px;
 }
 
 .btn {
-    padding: 14px 24px;
+    min-height: 48px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 13px 25px;
     border-radius: 4px;
-    display: inline-block;
     font-size: 12px;
     font-weight: 800;
-    transition: .3s;
+    transition: var(--transicao);
 }
 
 .btn-gold {
@@ -190,184 +235,195 @@ button {
 }
 
 .btn-gold:hover {
-    background: #e0b976;
+    background: var(--dourado-claro);
     transform: translateY(-3px);
 }
 
 .btn-outline {
-    border: 1px solid rgba(255,255,255,.7);
-    color: white;
+    border: 1px solid rgba(255, 255, 255, .8);
+    color: var(--branco);
 }
 
 .btn-outline:hover {
-    background: white;
+    background: var(--branco);
     color: var(--verde);
 }
 
 .hero-location {
     position: absolute;
     right: 7%;
-    bottom: 32px;
+    bottom: 30px;
+    color: var(--branco);
     font-size: 11px;
     letter-spacing: 1px;
-    color: white;
 }
 
-/* SEÇÕES */
+/* 5. SEÇÕES */
 
 .section {
-    padding: 100px 9%;
+    width: 100%;
+    padding: 90px 9%;
 }
 
 .intro {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 75px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
+    gap: 65px;
 }
 
 .intro-image {
     position: relative;
+    min-width: 0;
 }
 
 .intro-image img {
     width: 100%;
     height: 440px;
     object-fit: cover;
-    border-radius: 4px;
+    border-radius: 5px;
     box-shadow: var(--sombra);
 }
 
 .image-tag {
     position: absolute;
-    bottom: 20px;
     left: 20px;
+    bottom: 20px;
+    padding: 11px 17px;
     background: var(--verde);
     color: white;
-    padding: 12px 18px;
     font-size: 11px;
+    font-weight: 700;
 }
 
 .intro-text h2,
 .section-heading h2,
 .article-content h2,
 .school-banner h2 {
-    font-family: "Playfair Display", serif;
-    font-size: clamp(30px, 4vw, 43px);
-    line-height: 1.2;
     color: var(--verde);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(29px, 4vw, 43px);
+    line-height: 1.2;
     margin-bottom: 22px;
 }
 
 .intro-text p,
 .article-content p {
-    font-size: 14px;
-    color: #687169;
     margin-bottom: 18px;
+    color: var(--texto-suave);
+    font-size: 14px;
+    line-height: 1.9;
 }
 
 .text-link {
     display: inline-block;
+    margin-top: 15px;
     color: var(--verde);
     font-size: 13px;
     font-weight: 800;
-    margin-top: 15px;
+    transition: var(--transicao);
 }
 
 .text-link:hover {
     color: #b27d36;
+    transform: translateX(4px);
 }
 
-/* INDICADORES */
+/* 6. INDICADORES */
 
 .stats {
-    background: var(--verde);
-    padding: 42px 8%;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    text-align: center;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    padding: 42px 8%;
+    background: var(--verde);
     color: white;
+    text-align: center;
 }
 
 .stats div {
-    border-right: 1px solid rgba(255,255,255,.15);
+    border-right: 1px solid rgba(255, 255, 255, .17);
 }
 
 .stats div:last-child {
-    border: none;
+    border-right: none;
 }
 
 .stats strong {
     display: block;
-    font-family: "Playfair Display", serif;
+    color: var(--dourado-claro);
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 25px;
-    color: var(--dourado);
 }
 
 .stats span {
-    font-size: 11px;
     color: #d1d9d2;
+    font-size: 11px;
 }
 
-/* CARDS */
+/* 7. TÍTULOS DAS SEÇÕES */
 
 .section-heading {
+    margin-bottom: 45px;
     text-align: center;
-    margin-bottom: 48px;
 }
 
 .section-heading p {
-    color: #778078;
+    color: var(--texto-suave);
     font-size: 14px;
 }
 
+/* 8. CARTÕES */
+
 .cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
 }
 
 .feature-card {
-    padding: 36px 30px;
-    background: white;
-    border: 1px solid #ece9e0;
+    display: block;
+    min-width: 0;
+    padding: 35px 30px;
+    border: 1px solid var(--borda);
     border-radius: 5px;
-    transition: .35s;
-    box-shadow: 0 5px 20px rgba(0,0,0,.025);
+    background: white;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .025);
+    transition: var(--transicao);
 }
 
 .feature-card:hover {
-    transform: translateY(-9px);
-    box-shadow: var(--sombra);
+    transform: translateY(-8px);
     border-color: var(--dourado);
+    box-shadow: var(--sombra);
 }
 
 .card-icon {
     display: block;
-    font-size: 32px;
-    color: var(--dourado);
     margin-bottom: 18px;
+    color: var(--dourado);
+    font-size: 32px;
 }
 
 .feature-card h3 {
-    color: var(--verde);
-    font-family: "Playfair Display", serif;
-    font-size: 23px;
     margin-bottom: 12px;
+    color: var(--verde);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 23px;
 }
 
 .feature-card p {
+    color: var(--texto-suave);
     font-size: 13px;
-    color: #737b73;
 }
 
-/* FRASE */
+/* 9. FRASE DE DESTAQUE */
 
 .quote-section {
     padding: 100px 10%;
     background: var(--verde-escuro);
-    text-align: center;
     color: white;
+    text-align: center;
 }
 
 .quote-content {
@@ -376,26 +432,26 @@ button {
 }
 
 .quote-content > span {
+    color: var(--dourado);
     font-family: Georgia, serif;
     font-size: 80px;
-    color: var(--dourado);
     line-height: 1;
 }
 
 .quote-content h2 {
-    font-family: "Playfair Display", serif;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: clamp(26px, 4vw, 40px);
     line-height: 1.4;
 }
 
 .quote-content p {
-    color: var(--dourado);
     margin-top: 24px;
+    color: var(--dourado-claro);
     font-size: 12px;
     letter-spacing: 2px;
 }
 
-/* ESCOLA */
+/* 10. ESCOLA */
 
 .school-banner {
     display: flex;
@@ -405,42 +461,32 @@ button {
     background: var(--areia);
 }
 
+.school-banner > div {
+    max-width: 650px;
+}
+
 .school-banner h2 {
-    font-size: 32px;
     margin-bottom: 10px;
+    font-size: 32px;
 }
 
 .school-banner p {
-    color: #6e7168;
+    color: var(--texto-suave);
     font-size: 14px;
 }
 
-/* PÁGINAS INTERNAS */
+/* 11. PÁGINAS INTERNAS */
 
 .page-hero {
-    min-height: 380px;
-    background-position: center;
-    background-size: cover;
+    min-height: 390px;
+    width: 100%;
     display: flex;
     align-items: center;
     padding: 70px 10%;
     color: white;
-}
-
-.history-hero {
-    background-image: linear-gradient(90deg,rgba(8,28,22,.88),rgba(8,28,22,.35)),url("../img/paisagem.jpg");
-}
-
-.attractions-hero {
-    background-image: linear-gradient(90deg,rgba(8,28,22,.88),rgba(8,28,22,.35)),url("../img/caladao.jpg");
-}
-
-.news-hero {
-    background-image: linear-gradient(90deg,rgba(8,28,22,.9),rgba(8,28,22,.4)),url("../img/paisagem.jpg");
-}
-
-.gallery-hero {
-    background-image: linear-gradient(90deg,rgba(8,28,22,.88),rgba(8,28,22,.3)),url("../img/caladao.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
 
 .page-hero-content {
@@ -452,20 +498,46 @@ button {
 }
 
 .page-hero p {
-    color: rgba(255,255,255,.85);
+    color: rgba(255, 255, 255, .88);
+    font-size: 15px;
 }
 
-/* HISTÓRIA */
+.history-hero {
+    background-image:
+        linear-gradient(90deg, rgba(8, 28, 22, .90), rgba(8, 28, 22, .35)),
+        url("../img/paisagem.jpg");
+}
+
+.attractions-hero {
+    background-image:
+        linear-gradient(90deg, rgba(8, 28, 22, .90), rgba(8, 28, 22, .35)),
+        url("../img/caladao.jpg");
+}
+
+.news-hero {
+    background-image:
+        linear-gradient(90deg, rgba(8, 28, 22, .90), rgba(8, 28, 22, .40)),
+        url("../img/paisagem.jpg");
+}
+
+.gallery-hero {
+    background-image:
+        linear-gradient(90deg, rgba(8, 28, 22, .90), rgba(8, 28, 22, .35)),
+        url("../img/caladao.jpg");
+}
+
+/* 12. HISTÓRIA */
 
 .article-layout {
     display: grid;
-    grid-template-columns: 1.5fr .8fr;
-    gap: 70px;
+    grid-template-columns: minmax(0, 1.5fr) minmax(240px, .8fr);
+    gap: 60px;
+    align-items: start;
 }
 
 .article-content h2 {
-    font-size: 31px;
     margin-top: 25px;
+    font-size: 31px;
 }
 
 .article-aside img {
@@ -476,21 +548,23 @@ button {
 }
 
 .aside-card {
-    background: var(--verde);
-    padding: 28px;
     margin-top: 18px;
+    padding: 28px;
+    background: var(--verde);
     color: white;
 }
 
 .aside-card h3 {
-    font-family: "Playfair Display", serif;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 25px;
 }
 
 .aside-card p {
-    font-size: 13px;
     color: #d5ddd6;
+    font-size: 13px;
 }
+
+/* 13. DESTAQUE VERDE */
 
 .highlight-section {
     background: var(--verde);
@@ -504,9 +578,9 @@ button {
 }
 
 .highlight-section h2 {
-    font-family: "Playfair Display", serif;
-    font-size: clamp(30px, 4vw, 44px);
     margin-bottom: 18px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(30px, 4vw, 44px);
 }
 
 .highlight-section p {
@@ -514,26 +588,27 @@ button {
     font-size: 14px;
 }
 
-/* ATRATIVOS */
+/* 14. ATRATIVOS */
 
 .attraction-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
 }
 
 .attraction-card {
-    background: white;
+    min-width: 0;
     overflow: hidden;
     border-radius: 5px;
+    background: white;
     box-shadow: var(--sombra);
 }
 
 .attraction-card img {
-    height: 245px;
     width: 100%;
+    height: 245px;
     object-fit: cover;
-    transition: .5s;
+    transition: .5s ease;
 }
 
 .attraction-card:hover img {
@@ -552,14 +627,14 @@ button {
 }
 
 .attraction-card h3 {
-    color: var(--verde);
-    font-family: "Playfair Display", serif;
-    font-size: 23px;
     margin: 8px 0;
+    color: var(--verde);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 23px;
 }
 
 .attraction-card p {
-    color: #727970;
+    color: var(--texto-suave);
     font-size: 13px;
 }
 
@@ -567,13 +642,15 @@ button {
     padding-top: 70px;
 }
 
-/* REPORTAGEM */
+/* 15. REPORTAGEM */
 
 .news-container {
+    width: 100%;
     padding: 80px 20px;
 }
 
 .news-article {
+    width: 100%;
     max-width: 850px;
     margin: auto;
 }
@@ -581,83 +658,86 @@ button {
 .news-meta {
     display: flex;
     justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid var(--borda);
     color: #a37b40;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1.5px;
-    border-bottom: 1px solid #ddd8cb;
-    padding-bottom: 17px;
 }
 
 .news-article h2 {
-    font-family: "Playfair Display", serif;
+    margin: 30px 0 15px;
     color: var(--verde);
+    font-family: "Playfair Display", Georgia, serif;
     font-size: clamp(30px, 4vw, 45px);
     line-height: 1.25;
-    margin: 30px 0 15px;
 }
 
 .news-lead {
-    font-size: 17px;
-    color: #737a72;
     margin-bottom: 28px;
+    color: var(--texto-suave);
+    font-size: 17px;
 }
 
 .news-main-image {
     width: 100%;
     max-height: 480px;
-    object-fit: cover;
     margin-bottom: 30px;
     border-radius: 5px;
+    object-fit: cover;
 }
 
 .news-article > p:not(.news-lead) {
+    margin-bottom: 22px;
+    color: #626b63;
     font-size: 15px;
     line-height: 2;
-    color: #626b63;
-    margin-bottom: 22px;
 }
 
 .news-article h3 {
-    font-family: "Playfair Display", serif;
-    color: var(--verde);
-    font-size: 26px;
     margin: 35px 0 12px;
+    color: var(--verde);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 26px;
 }
 
 .news-article blockquote {
+    margin: 35px 0;
+    padding: 28px;
     border-left: 4px solid var(--dourado);
     background: #eee8dc;
-    padding: 28px;
-    margin: 35px 0;
-    font-family: "Playfair Display", serif;
-    font-size: 22px;
     color: var(--verde);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 22px;
 }
 
 .news-source {
-    border-top: 1px solid #ddd8cb;
     padding-top: 20px;
+    border-top: 1px solid var(--borda);
+    color: var(--texto-suave);
     font-size: 12px;
-    color: #747b73;
 }
 
-/* GALERIA */
+/* 16. GALERIA */
 
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;
 }
 
 .gallery-card {
     position: relative;
+    display: block;
+    width: 100%;
     height: 330px;
-    border: none;
-    cursor: pointer;
     overflow: hidden;
-    background: var(--verde);
+    border: none;
     border-radius: 5px;
+    background: var(--verde);
+    cursor: pointer;
     text-align: left;
 }
 
@@ -665,48 +745,48 @@ button {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: .5s;
+    transition: .5s ease;
 }
 
 .gallery-card:hover img {
-    transform: scale(1.08);
-    opacity: .75;
+    transform: scale(1.07);
+    opacity: .8;
 }
 
 .gallery-card span {
     position: absolute;
-    left: 20px;
     bottom: 20px;
+    left: 20px;
     color: white;
-    font-weight: 800;
     font-size: 16px;
+    font-weight: 800;
     text-shadow: 0 2px 8px #000;
 }
 
 .gallery-note {
     margin-top: 35px;
     padding: 25px;
-    background: var(--areia);
     border-left: 4px solid var(--dourado);
+    background: var(--areia);
 }
 
 .gallery-note p {
-    color: #687169;
-    font-size: 13px;
     margin-top: 5px;
+    color: var(--texto-suave);
+    font-size: 13px;
 }
 
-/* AMPLIAR IMAGEM */
+/* 17. AMPLIAR IMAGEM */
 
 .lightbox {
-    display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,.93);
-    z-index: 200;
+    z-index: 2000;
+    display: none;
     align-items: center;
     justify-content: center;
-    padding: 40px;
+    padding: 30px;
+    background: rgba(0, 0, 0, .93);
 }
 
 .lightbox.open {
@@ -723,19 +803,19 @@ button {
     position: absolute;
     top: 20px;
     right: 35px;
-    color: white;
     border: none;
-    background: none;
+    background: transparent;
+    color: white;
     font-size: 42px;
     cursor: pointer;
 }
 
-/* RODAPÉ */
+/* 18. RODAPÉ */
 
 .footer {
+    padding: 65px 9% 20px;
     background: #0b2019;
     color: white;
-    padding: 65px 9% 20px;
 }
 
 .footer-inner {
@@ -746,49 +826,52 @@ button {
 }
 
 .footer h3 {
-    font-family: "Playfair Display", serif;
+    color: var(--dourado-claro);
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 27px;
-    color: var(--dourado);
 }
 
 .footer h4 {
-    font-size: 11px;
-    color: var(--dourado);
-    letter-spacing: 2px;
     margin-bottom: 17px;
+    color: var(--dourado-claro);
+    font-size: 11px;
+    letter-spacing: 2px;
 }
 
 .footer p {
-    font-size: 13px;
-    color: #b7c2b9;
     max-width: 300px;
+    color: #b7c2b9;
+    font-size: 13px;
 }
 
 .footer a {
     display: block;
-    font-size: 12px;
-    color: #c3cec5;
     margin-bottom: 9px;
+    color: #c3cec5;
+    font-size: 12px;
+    transition: var(--transicao);
 }
 
 .footer a:hover {
-    color: var(--dourado);
+    color: var(--dourado-claro);
 }
 
 .footer-bottom {
-    border-top: 1px solid rgba(255,255,255,.12);
-    text-align: center;
     padding-top: 20px;
-    font-size: 11px;
+    border-top: 1px solid rgba(255, 255, 255, .12);
     color: #8e9d91;
+    font-size: 11px;
+    text-align: center;
 }
 
-/* ANIMAÇÕES */
+/* 19. ANIMAÇÕES */
 
 .reveal {
     opacity: 0;
     transform: translateY(25px);
-    transition: opacity .7s ease, transform .7s ease;
+    transition:
+        opacity .7s ease,
+        transform .7s ease;
 }
 
 .reveal.visible {
@@ -796,11 +879,43 @@ button {
     transform: translateY(0);
 }
 
-/* RESPONSIVIDADE */
+/* 20. TABLETS */
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
     .topbar {
-        padding: 0 5%;
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .nav {
+        gap: 18px;
+    }
+
+    .intro,
+    .article-layout {
+        gap: 35px;
+    }
+
+    .section {
+        padding: 75px 6%;
+    }
+}
+
+/* 21. CELULARES E TELAS MENORES */
+
+@media (max-width: 768px) {
+    .topbar {
+        min-height: 78px;
+        padding: 10px 5%;
+    }
+
+    .brand {
+        font-size: 16px;
+    }
+
+    .brand img {
+        width: 47px;
+        height: 47px;
     }
 
     .menu-toggle {
@@ -808,16 +923,16 @@ button {
     }
 
     .nav {
-        display: none;
         position: absolute;
-        top: 88px;
+        top: 100%;
         left: 0;
         width: 100%;
-        background: var(--fundo);
-        padding: 25px 7%;
+        display: none;
         flex-direction: column;
         align-items: flex-start;
         gap: 22px;
+        padding: 25px 7%;
+        background: var(--fundo);
         box-shadow: var(--sombra);
     }
 
@@ -829,69 +944,74 @@ button {
         display: none;
     }
 
+    .hero {
+        min-height: 560px;
+        padding: 65px 7%;
+        background-position: center;
+    }
+
+    .hero h1 {
+        font-size: clamp(40px, 9vw, 56px);
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
     .intro,
     .article-layout {
         grid-template-columns: 1fr;
-        gap: 40px;
     }
 
     .cards,
     .attraction-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .stats {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 25px;
     }
 
     .stats div:nth-child(2) {
-        border: none;
+        border-right: none;
     }
 
     .school-banner {
-        align-items: flex-start;
         flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
     }
 }
 
-@media (max-width: 600px) {
-    .topbar {
-        height: 76px;
-    }
+/* 22. CELULARES PEQUENOS */
 
-    .brand {
-        font-size: 15px;
-    }
-
-    .brand img {
-        width: 45px;
-        height: 45px;
-    }
-
-    .nav {
-        top: 76px;
-    }
-
+@media (max-width: 520px) {
     .hero {
-        min-height: 570px;
-        padding: 65px 7%;
+        min-height: 540px;
     }
 
-    .hero h1 {
-        font-size: 44px;
+    .hero-buttons {
+        align-items: stretch;
+        flex-direction: column;
+        max-width: 240px;
     }
 
-    .hero-content p {
-        font-size: 14px;
+    .hero-location {
+        left: 7%;
+        right: auto;
     }
 
     .section {
-        padding: 70px 7%;
+        padding: 65px 7%;
     }
 
     .intro-image img {
-        height: 300px;
+        height: 280px;
     }
 
     .cards,
@@ -905,12 +1025,16 @@ button {
     }
 
     .stats strong {
-        font-size: 21px;
+        font-size: 20px;
     }
 
     .page-hero {
         min-height: 320px;
-        padding: 55px 7%;
+        padding: 50px 7%;
+    }
+
+    .page-hero h1 {
+        font-size: 39px;
     }
 
     .gallery-card {
@@ -922,8 +1046,11 @@ button {
     }
 
     .news-meta {
-        gap: 10px;
         flex-direction: column;
+    }
+
+    .footer {
+        padding: 50px 7% 20px;
     }
 
     .footer-inner {
@@ -931,19 +1058,33 @@ button {
         gap: 30px;
     }
 
-    .footer {
-        padding: 50px 7% 20px;
-    }
-
     .lightbox {
         padding: 15px;
     }
+
+    .lightbox img {
+        max-width: 100%;
+    }
+
+    .lightbox-close {
+        top: 10px;
+        right: 18px;
+    }
 }
 
+/* 23. ACESSIBILIDADE */
+
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
         scroll-behavior: auto !important;
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
     }
 }

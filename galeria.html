@@ -1,49 +1,87 @@
 
-<section class="section">
-    <div class="section-heading">
-        <span class="eyebrow">REGISTROS FOTOGRÁFICOS</span>
-        <h2>A beleza da Pedra do Caladão</h2>
-        <p>Conheça diferentes registros dessa paisagem natural.</p>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Veja imagens do Caladão e da paisagem natural de Carlos Chagas, Minas Gerais.">
+    <title>Galeria de Fotos | Caladão</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+    <a href="index.html" class="brand">
+        <img src="img/logo-escola.png" alt="Logo da Escola Estadual Dr. João Beraldo">
+        <span>CALADÃO <small>CARLOS CHAGAS - MG</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav">
+        <a href="index.html">Início</a>
+        <a href="historia.html">História</a>
+        <a href="atrativos.html">Atrativos</a>
+        <a href="reportagem.html">Reportagem</a>
+        <a href="galeria.html" class="active">Galeria</a>
+    </nav>
+</header>
+
+<main>
+    <section class="page-hero gallery-hero">
+        <div class="page-hero-content">
+            <span class="eyebrow">REGISTROS DA NOSSA REGIÃO</span>
+            <h1>Galeria do Caladão</h1>
+            <p>Imagens para conhecer e apreciar a paisagem.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <span class="eyebrow">FOTOGRAFIAS</span>
+            <h2>Belezas naturais de Carlos Chagas</h2>
+            <p>Clique em uma imagem para ampliá-la.</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-card" data-image="img/caladao.jpg">
+                <img src="img/caladao.jpg" alt="Vista do Caladão">
+                <div><h3>Caladão</h3><p>Paisagem natural</p></div>
+            </div>
+
+            <div class="gallery-card" data-image="img/paisagem.jpg">
+                <img src="img/paisagem.jpg" alt="Paisagem da região">
+                <div><h3>Natureza</h3><p>Beleza da região</p></div>
+            </div>
+
+            <div class="gallery-card" data-image="img/caladao.jpg">
+                <img src="img/caladao.jpg" alt="Detalhe da paisagem do Caladão">
+                <div><h3>Paisagem local</h3><p>Um lugar para valorizar</p></div>
+            </div>
+
+            <div class="gallery-card" data-image="img/paisagem.jpg">
+                <img src="img/paisagem.jpg" alt="Ambiente natural de Carlos Chagas">
+                <div><h3>Carlos Chagas</h3><p>Riquezas naturais</p></div>
+            </div>
+        </div>
+
+        <p class="gallery-note">As imagens acima são exemplos usando os arquivos da pasta img. Você pode substituir as fotos repetidas por outras fotografias reais do Caladão.</p>
+    </section>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Fechar imagem">×</button>
+        <img id="lightboxImage" src="" alt="Imagem ampliada">
     </div>
+</main>
 
-    <div class="gallery-grid">
-
-        <article class="gallery-card">
-            <img src="img/pedra-caladao-1.jpg"
-                 alt="Vista da Pedra do Caladão">
-            <div>
-                <h3>Pedra do Caladão</h3>
-                <p>Vista da formação rochosa.</p>
-            </div>
-        </article>
-
-        <article class="gallery-card">
-            <img src="img/pedra-caladao-2.jpg"
-                 alt="Pedra do Caladão em dia chuvoso">
-            <div>
-                <h3>Paisagem em dia chuvoso</h3>
-                <p>Registro da natureza da região.</p>
-            </div>
-        </article>
-
-        <article class="gallery-card">
-            <img src="img/pedra-caladao-3.jpg"
-                 alt="Formação rochosa da Pedra do Caladão">
-            <div>
-                <h3>Formação rochosa</h3>
-                <p>Características naturais da pedra.</p>
-            </div>
-        </article>
-
-        <article class="gallery-card">
-            <img src="img/pedra-caladao-4.jpg"
-                 alt="Paisagem da região da Pedra do Caladão">
-            <div>
-                <h3>Belezas da região</h3>
-                <p>Um patrimônio natural a valorizar.</p>
-            </div>
-        </article>
-
+<footer class="footer">
+    <div class="footer-inner">
+        <div><h3>CALADÃO</h3><p>Conheça e valorize Carlos Chagas - MG.</p></div>
+        <div><p>Projeto escolar — Escola Estadual Dr. João Beraldo.</p></div>
     </div>
-</section>
+    <div class="footer-bottom">© 2026 — Projeto sobre o Caladão.</div>
+</footer>
+
+</body>
+</html>
+
 

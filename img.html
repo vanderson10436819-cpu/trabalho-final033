@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Galeria de fotografias da Pedra do Caladão, em Carlos Chagas, Minas Gerais.">
+
+    <title>Galeria de Imagens | Pedra do Caladão</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/script.js" defer></script>
+
+    <style>
+        .gallery-intro {
+            max-width: 800px;
+            margin: 0 auto 45px;
+            text-align: center;
+        }
+
+        .gallery-intro p {
+            line-height: 1.8;
+            color: #666;
+            margin-top: 15px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .gallery-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,.09);
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 28px rgba(0,0,0,.15);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-card div {
+            padding: 20px;
+        }
+
+        .gallery-card h3 {
+            color: #183b32;
+            margin-bottom: 8px;
+        }
+
+        .gallery-card p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .photo-credit {
+            display: block;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #888;
+        }
+
+        .photo-credit a {
+            color: #a36d2d;
+            text-decoration: underline;
+        }
+
+        .gallery-notice {
+            margin-top: 35px;
+            padding: 22px;
+            background: #e9dfce;
+            border-radius: 12px;
+            line-height: 1.7;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0,0,0,.94);
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 95%;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 45px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 900px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-card img {
+                height: 230px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a href="index.html" class="brand">
+        <img src="img/logo-escola.png"
+             alt="Logo da Escola Estadual Dr. João Beraldo">
+
+        <span>
+            CALADÃO
+            <small>CARLOS CHAGAS - MG</small>
+        </span>
+    </a>
+
+    <button class="menu-toggle"
+            id="menuToggle"
+            aria-label="Abrir menu"
+            aria-expanded="false">
+        ☰
+    </button>
+
+    <nav class="nav" id="nav">
+        <a href="index.html">Início</a>
+        <a href="historia.html">História</a>
+        <a href="atrativos.html">Atrativos</a>
+        <a href="reportagem.html">Reportagem</a>
+        <a href="img.html" class="active">Galeria</a>
+    </nav>
+
+</header>
+
+<main>
+
+    <section class="page-hero gallery-hero">
+        <div class="page-hero-content">
+            <span class="eyebrow">REGISTROS DA NOSSA REGIÃO</span>
+
+            <h1>Pedra do Caladão</h1>
+
+            <p>
+                Uma coleção de imagens que revela a beleza,
+                a imponência e as características dessa
+                formação rochosa de Carlos Chagas.
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+
+        <div class="gallery-intro">
+
+            <span class="eyebrow">GALERIA FOTOGRÁFICA</span>
+
+            <h2>Conheça a beleza da nossa pedra</h2>
+
+            <p>
+                A Pedra do Caladão chama a atenção de quem
+                passa pela região, especialmente pela sua
+                grande formação rochosa e pela paisagem
+                que acompanha a BR-418.
+            </p>
+
+            <p>
+                Clique nas fotografias para visualizar
+                cada imagem em tamanho ampliado.
+            </p>
+
+        </div>
+
+        <div class="gallery-grid">
+
+            <!-- FOTO 1 -->
+
+            <article class="gallery-card"
+                data-image="https://3.bp.blogspot.com/-8mYW0AQFNr8/U3KiqCCLlQI/AAAAAAAAAzg/CNnFkmfARes/s1600/Pedra%2Bdo%2BCalad%C3%A3o.jpg">
+
+                <img
+                    src="https://3.bp.blogspot.com/-8mYW0AQFNr8/U3KiqCCLlQI/AAAAAAAAAzg/CNnFkmfARes/s1600/Pedra%2Bdo%2BCalad%C3%A3o.jpg"
+                    alt="Vista da Pedra do Caladão ao lado da rodovia"
+                    loading="lazy">
+
+                <div>
+                    <h3>Pedra do Caladão</h3>
+                    <p>Vista da grande formação rochosa.</p>
+
+                    <small class="photo-credit">
+                        Fonte:
+                        <a href="https://familiabraganeumann.blogspot.com/2014/05/pedra-do-caladao-carlos-chagas-mg.html"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Família Braga Neumann
+                        </a>
+                    </small>
+                </div>
+            </article>
+
+            <!-- FOTO 2 -->
+
+            <article class="gallery-card"
+                data-image="https://2.bp.blogspot.com/_yQaCEHmmQZ4/TKKmlMFzqsI/AAAAAAAAAG4/zLzquBM8BPE/s1600/kaladao.bmp">
+
+                <img
+                    src="https://2.bp.blogspot.com/_yQaCEHmmQZ4/TKKmlMFzqsI/AAAAAAAAAG4/zLzquBM8BPE/s1600/kaladao.bmp"
+                    alt="Pedra do Caladão e posto de apoio na BR-418"
+                    loading="lazy">
+
+                <div>
+                    <h3>Posto Kaladão</h3>
+                    <p>A pedra e a paisagem ao redor da rodovia.</p>
+
+                    <small class="photo-credit">
+                        Fonte:
+                        <a href="https://desenhandopelasestradas.blogspot.com/2010/09/paisagens-br-418-rodovia-do-boi-teofilo.html"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Desenhando pelas Estradas
+                        </a>
+                    </small>
+                </div>
+            </article>
+
+            <!-- FOTO 3 -->
+
+            <article class="gallery-card"
+                data-image="https://1.bp.blogspot.com/-ElG84Ij0oc4/WG5A-ZFZfMI/AAAAAAACBQQ/18wgdESA3PknnrwHhC5_OLdlN-wtX5ucQCEw/s1600/CARLOS%2BCHAGAS%2BMG%2B-%2BPEDRA.JPG">
+
+                <img
+                    src="https://1.bp.blogspot.com/-ElG84Ij0oc4/WG5A-ZFZfMI/AAAAAAACBQQ/18wgdESA3PknnrwHhC5_OLdlN-wtX5ucQCEw/s1600/CARLOS%2BCHAGAS%2BMG%2B-%2BPEDRA.JPG"
+                    alt="Pedra na paisagem da região de Carlos Chagas"
+                    loading="lazy">
+
+                <div>
+                    <h3>Paisagem da região</h3>
+                    <p>Uma vista da formação rochosa e da vegetação.</p>
+
+                    <small class="photo-credit">
+                        Fonte:
+                        <a href="https://minas-gerais-brasil.blogspot.com/2010/12/carlos-chagas-perola-do-mucuri-capital.html"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Turistando pelo Mundo
+                        </a>
+                    </small>
+                </div>
+            </article>
+
+            <!-- FOTO 4 -->
+
+            <article class="gallery-card"
+                data-image="https://1.bp.blogspot.com/-0N7oVTOd6bc/U_zr7u83yeI/AAAAAAAADzg/0UsyB5iIuXY/s1600/bahia%2B105.jpg">
+
+                <img
+                    src="https://1.bp.blogspot.com/-0N7oVTOd6bc/U_zr7u83yeI/AAAAAAAADzg/0UsyB5iIuXY/s1600/bahia%2B105.jpg"
+                    alt="Detalhes de formação rochosa na região"
+                    loading="lazy">
+
+                <div>
+                    <h3>Detalhes da formação</h3>
+                    <p>Registro de uma formação rochosa da região de Carlos Chagas.</p>
+
+                    <small class="photo-credit">
+                        Fonte:
+                        <a href="https://ademircarosia.blogspot.com/2014/08/pedras-de-carlos-chagas-minas-gerais.html"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Blog do Ademir Carosia
+                        </a>
+                    </small>
+                </div>
+            </article>
+
+            <!-- FOTO 5 -->
+
+            <article class="gallery-card"
+                data-image="https://a0.muscache.com/im/pictures/hosting/Hosting-1326210197719555401/original/9693541e-c2ed-4843-95c0-cd691644d15d.jpeg">
+
+                <img
+                    src="https://a0.muscache.com/im/pictures/hosting/Hosting-1326210197719555401/original/9693541e-c2ed-4843-95c0-cd691644d15d.jpeg"
+                    alt="Construção com vista para uma grande formação rochosa"
+                    loading="lazy">
+
+                <div>
+                    <h3>Pedra e construções da região</h3>
+                    <p>Vista de uma hospedagem junto à paisagem rochosa.</p>
+
+                    <small class="photo-credit">
+                        Fonte:
+                        <a href="https://www.airbnb.com.br/rooms/1326210197719555401"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Airbnb
+                        </a>
+                    </small>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="gallery-notice">
+            <strong>Importante:</strong>
+            Algumas imagens mostram formações rochosas da região,
+            e não necessariamente o mesmo ângulo ou trecho da
+            Pedra do Caladão. Consulte as fontes e os créditos
+            antes de utilizar as fotografias em uma publicação.
+        </div>
+
+    </section>
+
+    <!-- VISUALIZADOR DE FOTOGRAFIAS -->
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+
+        <button
+            class="lightbox-close"
+            id="lightboxClose"
+            aria-label="Fechar imagem">
+            ×
+        </button>
+
+        <img id="lightboxImage"
+             src=""
+             alt="Fotografia ampliada da Pedra do Caladão">
+
+    </div>
+
+</main>
+
+<footer class="footer">
+
+    <div class="footer-inner">
+
+        <div>
+            <h3>CALADÃO</h3>
+            <p>Conheça e valorize Carlos Chagas - MG.</p>
+        </div>
+
+        <div>
+            <p>Projeto escolar — Escola Estadual Dr. João Beraldo.</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 — Projeto Pedra do Caladão.
+    </div>
+
+</footer>
+
+</body>
+</html>

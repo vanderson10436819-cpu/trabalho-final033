@@ -4,20 +4,183 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Galeria de fotografias da Pedra do Caladão e das paisagens de Carlos Chagas, Minas Gerais.">
-    <title>Galeria de Fotos | Pedra do Caladão</title>
+    <meta name="description" content="Galeria de fotografias da Pedra do Kaladão e das paisagens naturais de Carlos Chagas, Minas Gerais.">
+    <title>Galeria | Pedra do Kaladão</title>
+
     <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
     <script src="js/script.js" defer></script>
+
+    <style>
+        .gallery-hero {
+            min-height: 380px;
+            padding: 90px 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+            background:
+                linear-gradient(90deg, rgba(7,27,20,.9), rgba(7,27,20,.35)),
+                url("https://3.bp.blogspot.com/-8mYW0AQFNr8/U3KiqCCLlQI/AAAAAAAAAzg/CNnFkmfARes/s1600/Pedra%2Bdo%2BCalad%C3%A3o.jpg") center/cover;
+        }
+
+        .gallery-hero h1 {
+            font: 800 clamp(38px, 6vw, 65px) "Playfair Display", serif;
+            margin: 15px 0;
+        }
+
+        .gallery-hero p {
+            max-width: 650px;
+            line-height: 1.8;
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 75px 6%;
+        }
+
+        .gallery-intro {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 45px;
+        }
+
+        .gallery-intro h2 {
+            color: #183b32;
+            font: 700 36px "Playfair Display", serif;
+            margin: 12px 0;
+        }
+
+        .gallery-intro p {
+            color: #687169;
+            line-height: 1.8;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,.09);
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-card div {
+            padding: 22px;
+        }
+
+        .gallery-card h3 {
+            color: #183b32;
+            font: 700 22px "Playfair Display", serif;
+            margin-bottom: 8px;
+        }
+
+        .gallery-card p {
+            color: #687169;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .gallery-label {
+            display: inline-block;
+            color: #a87935;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .gallery-note {
+            margin-top: 35px;
+            padding: 25px;
+            background: #e9dfce;
+            border-left: 4px solid #c99b54;
+            border-radius: 8px;
+            color: #536057;
+            line-height: 1.8;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(0,0,0,.94);
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .lightbox button {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: none;
+            border: 0;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+
+        @media(max-width: 700px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-card img {
+                height: 250px;
+            }
+
+            .gallery-hero {
+                min-height: 320px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
 <header class="topbar">
     <a href="index.html" class="brand">
         <img src="img/logo-escola.png" alt="Logo da Escola Estadual Doutor João Beraldo">
-        <span>CALADÃO<small>CARLOS CHAGAS - MG</small></span>
+        <span>CALADÃO <small>CARLOS CHAGAS - MG</small></span>
     </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+    <button class="menu-toggle" id="menuToggle"
+        aria-label="Abrir menu" aria-expanded="false">☰</button>
+
     <nav class="nav" id="nav">
         <a href="index.html">Início</a>
         <a href="historia.html">História</a>
@@ -28,58 +191,169 @@
 </header>
 
 <main>
-    <section class="page-hero gallery-hero">
-        <div class="page-hero-content">
-            <span class="eyebrow">REGISTROS DA NOSSA REGIÃO</span>
-            <h1>Galeria da <em>Pedra do Caladão</em></h1>
-            <p>Fotografias da formação rochosa e das paisagens de Carlos Chagas.</p>
-        </div>
+
+    <section class="gallery-hero">
+        <span>REGISTROS DA NATUREZA</span>
+        <h1>Galeria de imagens</h1>
+        <p>
+            Conheça visualmente a Pedra do Kaladão e as paisagens
+            que fazem parte da região de Carlos Chagas, no Vale do Mucuri.
+        </p>
     </section>
 
-    <section class="section">
-        <div class="section-heading">
-            <span class="eyebrow">FOTOGRAFIAS</span>
-            <h2>Conheça pelas imagens</h2>
-            <p>Clique em uma fotografia para ampliá-la.</p>
+    <section class="gallery-container">
+
+        <div class="gallery-intro">
+            <span class="gallery-label">FOTOGRAFIAS</span>
+            <h2>A beleza das paisagens naturais</h2>
+            <p>
+                Cada fotografia apresenta um pouco da riqueza natural
+                da região. Clique nas imagens para ampliá-las.
+            </p>
         </div>
 
         <div class="gallery-grid">
-            <button class="gallery-card" type="button" data-image="img/caladao.jpg">
-                <img src="img/caladao.jpg" alt="Vista da Pedra do Caladão" loading="lazy">
-                <span>Pedra do Caladão</span>
-            </button>
 
-            <button class="gallery-card" type="button" data-image="img/caladao-2.jpg">
-                <img src="img/caladao-2.jpg" alt="Paisagem próxima ao Caladão" loading="lazy">
-                <span>Paisagem do Caladão</span>
-            </button>
+            <article class="gallery-card">
+                <img
+                    src="https://3.bp.blogspot.com/-8mYW0AQFNr8/U3KiqCCLlQI/AAAAAAAAAzg/CNnFkmfARes/s1600/Pedra%2Bdo%2BCalad%C3%A3o.jpg"
+                    alt="Fotografia identificada como Pedra do Caladão"
+                    loading="lazy">
+                <div>
+                    <span class="gallery-label">DESTAQUE</span>
+                    <h3>Pedra do Kaladão</h3>
+                    <p>
+                        Registro publicado com identificação da Pedra
+                        do Kaladão, em Carlos Chagas.
+                    </p>
+                </div>
+            </article>
 
-            <button class="gallery-card" type="button" data-image="img/caladao-3.jpg">
-                <img src="img/caladao-3.jpg" alt="Formação rochosa na região" loading="lazy">
-                <span>Formações rochosas</span>
-            </button>
+            <article class="gallery-card">
+                <img
+                    src="https://2.bp.blogspot.com/_yQaCEHmmQZ4/TKKmlMFzqsI/AAAAAAAAAG4/zLzquBM8BPE/s1600/kaladao.bmp"
+                    alt="Posto Kaladão na região da BR-418"
+                    loading="lazy">
+                <div>
+                    <span class="gallery-label">REFERÊNCIA REGIONAL</span>
+                    <h3>Posto Kaladão</h3>
+                    <p>
+                        Imagem relacionada ao ponto de referência
+                        conhecido por quem percorre a BR-418.
+                    </p>
+                </div>
+            </article>
 
-            <button class="gallery-card" type="button" data-image="img/paisagem.jpg">
-                <img src="img/paisagem.jpg" alt="Paisagem natural de Carlos Chagas" loading="lazy">
-                <span>Natureza regional</span>
-            </button>
+            <article class="gallery-card">
+                <img
+                    src="https://1.bp.blogspot.com/-ElG84Ij0oc4/WG5A-ZFZfMI/AAAAAAACBQQ/18wgdESA3PknnrwHhC5_OLdlN-wtX5ucQCEw/s1600/CARLOS%2BCHAGAS%2BMG%2B-%2BPEDRA.JPG"
+                    alt="Formação rochosa fotografada na região de Carlos Chagas"
+                    loading="lazy">
+                <div>
+                    <span class="gallery-label">PAISAGEM REGIONAL</span>
+                    <h3>Formações rochosas</h3>
+                    <p>
+                        Registro de outra formação rochosa da região.
+                        Não é uma identificação confirmada da Pedra do Kaladão.
+                    </p>
+                </div>
+            </article>
+
+            <article class="gallery-card">
+                <img
+                    src="https://1.bp.blogspot.com/-0N7oVTOd6bc/U_zr7u83yeI/AAAAAAAADzg/0UsyB5iIuXY/s1600/bahia%2B105.jpg"
+                    alt="Paisagem rochosa regional"
+                    loading="lazy">
+                <div>
+                    <span class="gallery-label">NATUREZA</span>
+                    <h3>Paisagem natural</h3>
+                    <p>
+                        Outra imagem de paisagem rochosa regional,
+                        apresentada como referência visual da natureza.
+                    </p>
+                </div>
+            </article>
+
         </div>
 
         <div class="gallery-note">
-            <strong>Créditos das fotografias</strong>
-            <p>Informe aqui o autor e a fonte de cada fotografia utilizada. Use imagens próprias ou imagens cujo uso tenha sido autorizado. Não identifique uma foto de outra formação rochosa como se fosse a Pedra do Caladão.</p>
+            <strong>Importante:</strong> a primeira imagem é a fotografia
+            identificada como Pedra do Kaladão na fonte consultada.
+            As demais imagens são registros regionais ou do ponto de
+            referência. Verifique os créditos e as permissões antes
+            de reutilizar fotografias em uma publicação pública.
         </div>
+
     </section>
 
-    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Imagem ampliada">
-        <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Fechar imagem">&times;</button>
-        <img id="lightboxImage" src="" alt="">
-    </div>
 </main>
 
+<div class="lightbox" id="lightbox" aria-label="Imagem ampliada">
+    <button id="lightboxClose" aria-label="Fechar imagem">&times;</button>
+    <img id="lightboxImage" src="" alt="Imagem ampliada da galeria">
+</div>
+
 <footer class="footer">
-    <div class="footer-bottom">Projeto escolar · Pedra do Caladão · Carlos Chagas - MG</div>
+    <div class="footer-inner">
+        <div>
+            <h3>Pedra do Kaladão</h3>
+            <p>Valorizando as paisagens naturais de Carlos Chagas - MG.</p>
+        </div>
+
+        <div>
+            <h4>MENU</h4>
+            <a href="index.html">Início</a>
+            <a href="historia.html">História</a>
+            <a href="atrativos.html">Atrativos</a>
+        </div>
+
+        <div>
+            <h4>CONHEÇA MAIS</h4>
+            <a href="reportagem.html">Reportagem</a>
+            <a href="img.html">Galeria</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        Projeto escolar · Carlos Chagas - MG
+    </div>
 </footer>
+
+<script>
+    const galleryCards = document.querySelectorAll(".gallery-card");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    galleryCards.forEach(card => {
+        card.addEventListener("click", () => {
+            const image = card.querySelector("img");
+            lightboxImage.src = image.src;
+            lightboxImage.alt = image.alt;
+            lightbox.classList.add("open");
+        });
+    });
+
+    function closeLightbox() {
+        lightbox.classList.remove("open");
+        lightboxImage.src = "";
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+
+    lightbox.addEventListener("click", event => {
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            closeLightbox();
+        }
+    });
+</script>
 
 </body>
 </html>
+
